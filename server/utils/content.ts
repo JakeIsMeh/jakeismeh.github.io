@@ -1,6 +1,7 @@
 import { createContent } from 'comark-content'
 import fs from 'comark-content/sources/fs'
-import media from 'comark-content/plugins/media'
+import query from 'comark-content/plugins/sql-query'
+import sqlite from 'comark-content/database/sqlite-node'
 import linkify from '@comark/vue/plugins/linkify'
 import html from '@comark/vue/plugins/html'
 import alert from '@comark/vue/plugins/alert'
@@ -17,6 +18,7 @@ import footnotes from '@comark/vue/plugins/footnotes'
 import headingLinks from '@comark/vue/plugins/heading-links'
 import shiki from '@comark/plugin-shiki'
 import norm_rel_srcs from './normalize_relative_srcs'
+import fallback_title from './fallback_title_plugin'
 
 const exclude: string[] = [];
 
@@ -27,9 +29,40 @@ if (!import.meta.dev) {
 export const content = createContent({
 	source: fs('./content', {
 		exclude,
+		schema: {
+			type: 'object',
+			properties: {
+				title: {
+					type: 'string',
+				},
+				subtitle: {
+					type: 'string',
+				},
+				tags: {
+					anyOf: [
+						{ type: 'array', items: { type: 'string' } },
+						{ type: 'string' },
+					],
+				},
+				time: {
+					anyOf: [
+						{ type: 'string', format: 'date' },
+						{ type: 'string', format: 'date-time' },
+					],
+				},
+				date: {
+					anyOf: [
+						{ type: 'string', format: 'date' },
+						{ type: 'string', format: 'date-time' },
+					],
+				},
+			},
+		}
 	}),
 	plugins: [
-		norm_rel_srcs(),
+		norm_rel_srcs(), fallback_title(), query({
+			database: sqlite(),
+		}),
 	],
 	markdown: {
 		plugins: [
@@ -45,8 +78,12 @@ export const content = createContent({
 			externalLinks(),
 			breaks(),
 			toc(),
-			footnotes(),
-			headingLinks(),
+			footnotes({
+				hr: false,
+			}),
+			headingLinks({
+				behavior: 'prepend',
+			}),
 			shiki(),
 		],
 	},
