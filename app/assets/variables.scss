@@ -5,23 +5,25 @@ $header-font-family: 'Manrope', sans-serif;
 $mono-font-family: 'JetBrains Mono', ui-monospace, monospace;
 // $mono-font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
 $radius: 0px;
-$half-radius: calc($radius/2);
-$quarter-radius: calc($radius/4);
+$half-radius: calc($radius / 2);
+$quarter-radius: calc($radius / 4);
 
 // stolen & modified from minima theme for jekyll
 // Define defaults for each variable.
 
-$base-font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+$base-font-family:
+	'Atkinson Hyperlegible Next', system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+	'Segoe UI Symbol';
 $base-font-size: 1.125rem !default; // 18px
 $base-font-weight: 400 !default;
 $small-font-size: 0.85em !default;
 $base-line-height: 1.3 !default;
 
 $spacing-unit: 32px !default;
-$half-spacing-unit: calc($spacing-unit/2) !default;
-$quarter-spacing-unit: calc($spacing-unit/4) !default;
-$eighth-spacing-unit: calc($spacing-unit/8) !default;
-$sixteenth-spacing-unit: calc($spacing-unit/16) !default;
+$half-spacing-unit: calc($spacing-unit / 2) !default;
+$quarter-spacing-unit: calc($spacing-unit / 4) !default;
+$eighth-spacing-unit: calc($spacing-unit / 8) !default;
+$sixteenth-spacing-unit: calc($spacing-unit / 16) !default;
 
 $table-text-align: left !default;
 
@@ -39,15 +41,15 @@ $on-laptop: 800px !default; // 50rem
 //   }
 // }
 @mixin media-query($device) {
-  @media screen and (max-width: $device) {
-    @content;
-  }
+	@media screen and (max-width: $device) {
+		@content;
+	}
 }
 
 @mixin transition($args...) {
-  transition: $args;
+	transition: $args;
 
-  @media (prefers-reduced-motion) {
-    transition: none;
-  }
+	@media (prefers-reduced-motion) {
+		transition: none;
+	}
 }

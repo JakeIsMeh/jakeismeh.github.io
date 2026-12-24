@@ -1,163 +1,168 @@
 <script setup>
-import { onClickOutside } from "@vueuse/core"
+import { onClickOutside } from '@vueuse/core';
 
 const router = useRouter();
 const checked = ref(false);
 const target = ref(null);
 
-onClickOutside(target, () => { checked.value = false; });
-router.afterEach(() => { checked.value = false; });
+onClickOutside(target, () => {
+	checked.value = false;
+});
+router.afterEach(() => {
+	checked.value = false;
+});
 </script>
 
 <template>
-    <div class="header hstack">
-        <h1>
-            <NuxtLink href="/">JakeIsMeh</NuxtLink>
-        </h1>
+	<div class="header hstack">
+		<h1>
+			<NuxtLink href="/">JakeIsMeh</NuxtLink>
+		</h1>
 
-        <nav class="site-nav" ref="target">
-            <!-- TODO: redo responsive navbar with focus-within -->
-            <input type="checkbox" id="nav-trigger" class="nav-trigger" v-model="checked" />
-            <label for="nav-trigger">
-                <Icon name="ph:list-bold" class="menu-icon" />
-            </label>
-            <div class="trigger">
-                <NuxtLink class="nav-link" href="/about">about</NuxtLink>
-                <NuxtLink class="nav-link" href="/projects">projects
-                </NuxtLink>
-                <NuxtLink class="nav-link" :class="{ active: $route.fullPath.startsWith('/musings') }" href="/musings">
-                    musings
-                </NuxtLink>
-            </div>
-        </nav>
-    </div>
+		<nav class="site-nav" ref="target">
+			<!-- TODO: redo responsive navbar with focus-within -->
+			<input type="checkbox" id="nav-trigger" class="nav-trigger" v-model="checked" />
+			<label for="nav-trigger">
+				<Icon name="ph:list-bold" class="menu-icon" />
+			</label>
+			<div class="trigger">
+				<NuxtLink class="nav-link" href="/about">about</NuxtLink>
+				<NuxtLink class="nav-link" href="/projects">projects </NuxtLink>
+				<NuxtLink
+					class="nav-link"
+					:class="{ active: $route.fullPath.startsWith('/musings') }"
+					href="/musings"
+				>
+					musings
+				</NuxtLink>
+			</div>
+		</nav>
+	</div>
 </template>
 
 <style lang="scss" scoped>
 .header {
-    justify-content: space-between;
-    align-items: center;
+	justify-content: space-between;
+	align-items: center;
 }
 
-h1>a {
-    text-decoration: none;
+h1 > a {
+	text-decoration: none;
 
-    &,
-    &:visited {
-        color: var(--t-text);
-    }
+	&,
+	&:visited {
+		color: var(--t-text);
+	}
 
-    &:hover,
-    &:focus {
-        background-color: unset;
-        color: var(--t-text);
-    }
+	&:hover,
+	&:focus {
+		background-color: unset;
+		color: var(--t-text);
+	}
 }
 
 .header {
-    margin-bottom: $half-spacing-unit;
-    border-bottom: .125rem solid;
-    padding: $quarter-spacing-unit 0;
+	margin-bottom: $half-spacing-unit;
+	border-bottom: 0.125rem solid;
+	padding: $quarter-spacing-unit 0;
 }
 
 h1 {
-    display: inline;
+	display: inline;
 }
 
 .site-nav {
-    font-family: $header-font-family;
-    float: right;
+	font-family: $header-font-family;
+	float: right;
 
-    .nav-trigger {
-        display: none;
-    }
+	.nav-trigger {
+		display: none;
+	}
 
-    .menu-icon {
-        display: none;
-    }
+	.menu-icon {
+		display: none;
+	}
 
-    .nav-link {
-        // text-decoration: none;
-        font-size: 1.25em;
-        color: var(--t-text);
-        font-weight: bold;
-        padding: 0 0.25em;
-        margin: 0; // reset app.scss margin
-        @include transition(color .16s, background-color .16s);
-        
-        &:hover,
-        &:focus,
-        &.active,
-        &[aria-current]:not([aria-current="false"]) {
-            color: var(--t-bg);
-            background-color: var(--t-text);
-        }
-    }
+	.nav-link {
+		// text-decoration: none;
+		font-size: 1.25em;
+		color: var(--t-text);
+		font-weight: bold;
+		padding: 0 0.25em;
+		margin: 0; // reset app.scss margin
+		@include transition(color 0.16s, background-color 0.16s);
 
-    .trigger {
-        display: flex;
-        gap: $half-spacing-unit;
-    }
+		&:hover,
+		&:focus,
+		&.active,
+		&[aria-current]:not([aria-current='false']) {
+			color: var(--t-bg);
+			background-color: var(--t-text);
+		}
+	}
 
-    @include media-query($on-palm) {
-        position: absolute;
-        top: $half-spacing-unit;
-        right: $half-spacing-unit;
-        background-color: var(--t-bg);
-        border: .125rem solid;
-        // border-radius: $radius;
-        text-align: right;
-        z-index: 1;
+	.trigger {
+		display: flex;
+		gap: $half-spacing-unit;
+	}
 
-        label[for='nav-trigger'] {
-            display: block;
-            float: right;
-            width: 2.25rem;
-            height: 2.25rem;
-            cursor: pointer;
-        }
+	@include media-query($on-palm) {
+		position: absolute;
+		top: $half-spacing-unit;
+		right: $half-spacing-unit;
+		background-color: var(--t-bg);
+		border: 0.125rem solid;
+		// border-radius: $radius;
+		text-align: right;
+		z-index: 1;
 
-        .menu-icon {
-            display: block;
-            padding: 5px;
-            margin: 4px;
-            fill: currentColor;
-        }
+		label[for='nav-trigger'] {
+			display: block;
+			float: right;
+			width: 2.25rem;
+			height: 2.25rem;
+			cursor: pointer;
+		}
 
-        input~.trigger {
+		.menu-icon {
+			display: block;
+			padding: 5px;
+			margin: 4px;
+			fill: currentColor;
+		}
 
-            display: block;
-            clear: both;
-            overflow: hidden;
-            max-width: 0;
-            max-height: 0;
-            font-size: 0;
-            float: right;
-            clear: right;
-            visibility: none;
-            
-            @include transition(max-width .16s, max-height .08s, font-size .16s);
-        }
+		input ~ .trigger {
+			display: block;
+			clear: both;
+			overflow: hidden;
+			max-width: 0;
+			max-height: 0;
+			font-size: 0;
+			float: right;
+			clear: right;
+			visibility: none;
 
-        // values are slightly bigger than measured size.
-        // hardcoded unfortunately bc we can't animate auto with css
-        input:checked~.trigger {
-            font-size: 1em;
-            visibility: visible;
-            max-width: 7.5rem;
-            max-height: 8.5rem;
-        }
+			@include transition(max-width 0.16s, max-height 0.08s, font-size 0.16s);
+		}
 
-        .nav-link {
-            display: block;
-            padding: 5px 10px;
-            // border-radius: 0;
-        }
+		// values are slightly bigger than measured size.
+		// hardcoded unfortunately bc we can't animate auto with css
+		input:checked ~ .trigger {
+			font-size: 1em;
+			visibility: visible;
+			max-width: 7.5rem;
+			max-height: 8.5rem;
+		}
 
-        // a:last-of-type {
-        //     border-radius: 0 0 ($radius - 3px) ($radius - 3px);
-        // }
+		.nav-link {
+			display: block;
+			padding: 5px 10px;
+			// border-radius: 0;
+		}
 
-    }
+		// a:last-of-type {
+		//     border-radius: 0 0 ($radius - 3px) ($radius - 3px);
+		// }
+	}
 }
 </style>

@@ -1,41 +1,46 @@
 {
-  "name": "nuxt-app",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt generate && pnpx serve .output/public",
-    "postinstall": "nuxt prepare"
-  },
-  "devDependencies": {
-    "@iconify-json/ph": "^1.2.2",
-    "@nuxt/content": "^3.17.0",
-    "@nuxt/fonts": "^1.2.0",
-    "@nuxt/icon": "^2.6.3",
-    "@nuxt/image": "^2.2.1",
-    "@nuxtjs/critters": "^0.10.1",
-    "@picocss/pico": "^2.1.1",
-    "@unhead/vue": "^3.5.2",
-    "@vueuse/core": "^15.1.0",
-    "globby": "^16.2.4",
-    "katex": "^0.19.1",
-    "mime": "^4.1.2",
-    "nuxt": "^4.7.0",
-    "nuxt-og-image": "5.1.9",
-    "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
-    "sass-embedded": "^1.108.2",
-    "slugify": "^1.6.9",
-    "ufo": "^1.6.4",
-    "unenv": "^1.10.0",
-    "unstorage": "^1.17.6",
-    "vue": "^3.5.46",
-    "vue-router": "^5.5.1"
-  },
-  "dependencies": {
-    "@takumi-rs/core": "^2.22.1",
-    "nuxt-github-pages": "^1.5.0"
-  }
+	"name": "nuxt-app",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"generate": "nuxt generate",
+		"preview": "nuxt generate && pnpx serve .output/public",
+		"postinstall": "nuxt prepare",
+		"fmt": "oxfmt",
+		"lint": "oxlint --type-aware",
+		"lint:fix": "oxlint --type-aware --fix"
+	},
+	"dependencies": {
+		"@takumi-rs/core": "^2.23.2",
+		"nuxt-github-pages": "^1.5.0"
+	},
+	"devDependencies": {
+		"@iconify-json/ph": "^1.2.2",
+		"@nuxt/content": "^3.17.1",
+		"@nuxt/fonts": "^1.2.2",
+		"@nuxt/icon": "^2.6.5",
+		"@nuxt/image": "^2.2.1",
+		"@nuxtjs/critters": "^0.10.1",
+		"@picocss/pico": "^2.1.1",
+		"@unhead/vue": "^3.5.5",
+		"@vueuse/core": "^15.1.0",
+		"globby": "^17.0.0",
+		"katex": "^0.19.1",
+		"mime": "^4.1.2",
+		"nuxt": "^4.7.1",
+		"nuxt-og-image": "5.1.9",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"rehype-katex": "^7.0.1",
+		"remark-math": "^6.0.0",
+		"sass-embedded": "^2.3.0",
+		"slugify": "^1.6.9",
+		"ufo": "^1.6.4",
+		"unenv": "^1.10.0",
+		"unstorage": "^1.17.6",
+		"vue": "^3.5.48",
+		"vue-router": "^5.7.6"
+	}
 }

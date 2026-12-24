@@ -1,17 +1,22 @@
 <template>
-    <h3 :id="id">
-        <slot />
-        <a :href="`#${id}`" class="h-anc" v-if="generate">
-            <Icon name="ph:hash-bold" />
-        </a>
-    </h3>
+	<h3 :id="id">
+		<slot />
+		<a :href="`#${id}`" class="h-anc" v-if="generate">
+			<Icon name="ph:hash-bold" />
+		</a>
+	</h3>
 </template>
 
 <script setup lang="ts">
-import { computed, useRuntimeConfig } from '#imports'
+import { computed, useRuntimeConfig } from '#imports';
 
-const props = defineProps<{ id?: string }>()
+const props = defineProps<{ id?: string }>();
 
-const { headings } = useRuntimeConfig().public.mdc
-const generate = computed(() => props.id && ((typeof headings?.anchorLinks === 'boolean' && headings?.anchorLinks === true) || (typeof headings?.anchorLinks === 'object' && headings?.anchorLinks?.h3)))
+const { headings } = useRuntimeConfig().public.mdc;
+const generate = computed(
+	() =>
+		props.id &&
+		((typeof headings?.anchorLinks === 'boolean' && headings?.anchorLinks === true) ||
+			(typeof headings?.anchorLinks === 'object' && headings?.anchorLinks?.h3)),
+);
 </script>

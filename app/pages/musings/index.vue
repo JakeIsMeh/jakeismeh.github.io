@@ -1,14 +1,10 @@
-<script setup>
-
-</script>
+<script setup></script>
 
 <template>
-    <Title>musings</Title>
-    <h1>musings</h1>
-    <br>
-    <MusingsIndex />
+	<Title>musings</Title>
+	<h1>musings</h1>
+	<br />
+	<MusingsIndex />
 </template>
 
-
-<style lang="scss">
-</style>
+<style lang="scss"></style>

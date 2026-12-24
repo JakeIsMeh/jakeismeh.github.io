@@ -2,18 +2,17 @@
 import { useClipboard } from '@vueuse/core';
 
 const props = defineProps({
-    code: {
-        type: String,
-        default: ''
-    },
-})
+	code: {
+		type: String,
+		default: '',
+	},
+});
 
-
-const { copy, copied } = useClipboard()
+const { copy, copied } = useClipboard();
 </script>
 
 <template>
-    <button @click="copy($props.code ?? '')">
-        <Icon :name="copied ? 'ph:check-bold' : 'ph:clipboard-bold'" />
-    </button>
+	<button @click="copy($props.code ?? '')">
+		<Icon :name="copied ? 'ph:check-bold' : 'ph:clipboard-bold'" />
+	</button>
 </template>
