@@ -24,14 +24,18 @@ definePageMeta({ layout: 'blank' });
 			<NuxtLink href="/musings" class="nav-link">musings</NuxtLink>
 		</p>
 		<div class="spacer"></div>
-		<p>
+		<p class="icon-link">
 			<a href="https://gitlab.com/JakeIsMeh" class="nav-link" target="_blank" rel="nofollow">
-				<Icon name="ph:gitlab-logo-simple-bold" />gitlab<IconExtLink />
+				<Icon name="ph:gitlab-logo-simple-bold" />
+				gitlab
+				<IconExtLink />
 			</a>
 		</p>
-		<p>
+		<p class="icon-link">
 			<a href="https://github.com/JakeIsMeh" class="nav-link" target="_blank" rel="nofollow">
-				<Icon name="ph:github-logo-bold" />github<IconExtLink />
+				<Icon name="ph:github-logo-bold" />
+				github
+				<IconExtLink />
 			</a>
 		</p>
 	</main>
@@ -40,10 +44,11 @@ definePageMeta({ layout: 'blank' });
 <style lang="scss" scoped>
 .main {
 	flex: 1;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 	font-size: 1.75rem;
 	padding: $half-spacing-unit 0;
+	margin: 0 auto;
 }
 
 h1 > a {
@@ -67,12 +72,15 @@ h1 > a {
 }
 
 a.nav-link {
-	font-size: 1.5em;
+	font-size: 1.25em;
+	display: inline-flex;
+	vertical-align:middle;
+	align-items: center;
 	color: var(--t-text);
 	line-height: $base-line-height;
 	@include transition(color 0.16s, background-color 0.16s);
 	padding: 0 0.25em;
-	margin: 0; // reset margin.scss
+	margin: 0 -0.25em; // reset margin.scss
 
 	.iconify:first-child {
 		margin-right: 0.2em;
@@ -85,10 +93,15 @@ a.nav-link:focus {
 	background-color: var(--t-text);
 }
 
+p.icon-link {
+	margin: 0 -1.45em;
+}
+
 .pfp {
-	width: 16rem;
-	height: 16rem;
+	width: 17rem;
+	height: 17rem;
 	border: 0.125rem solid;
+	margin: 0 .25em;
 	// border-radius: $radius;
 	background-color: var(--t-pink);
 }

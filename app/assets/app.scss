@@ -56,12 +56,6 @@ a:focus {
 	color: var(--c-dark-text);
 }
 
-@include media-query($on-laptop + $spacing-unit) {
-	#__nuxt {
-		margin: 0 $half-spacing-unit;
-	}
-}
-
 blockquote {
 	font-size: 1.25rem;
 	@include transition(color 0.16s, background-color 0.16s, border-inline-start 0.16s);

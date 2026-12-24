@@ -73,6 +73,7 @@ export default defineNuxtConfig({
 		// 'nuxt-og-image',
 		// 'nuxt-github-pages',
 		'@nuxtjs/critters',
+		'@comark/vue',
 	],
 
 	mdc: {

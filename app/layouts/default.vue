@@ -13,4 +13,11 @@ main.main {
 	flex: 1; // short for `1 1 0`
 	display: block;
 }
+
+@include media-query($on-laptop + $spacing-unit) {
+	:global(#__nuxt) {
+		margin: 0 $half-spacing-unit;
+	}
+}
+
 </style>
