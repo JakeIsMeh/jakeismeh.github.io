@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { globby } from 'globby';
 import fs from 'node:fs';
-import { generatePath } from './utils/contentUrl';
+import { generatePath } from './utils/contentUrl.dev';
 
 export default defineNuxtConfig({
 	future: {
@@ -49,7 +49,7 @@ export default defineNuxtConfig({
 	hooks: {
 		async 'nitro:build:public-assets'() {
 			const cwd = process.cwd();
-			const files = await globby(['content/**/*', '!(content/**/*.md)'], { cwd: cwd! });
+			const files = await globby(['content/**/*'], { cwd: cwd!, ignore: ['**/*.md'] });
 
 			for (const file of files) {
 				let tmp = file.split('/');

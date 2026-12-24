@@ -1,5 +1,5 @@
 import { defineTransformer } from '@nuxt/content';
-import { generatePath } from '../utils/contentUrl';
+import { generatePath } from '../utils/contentUrl.dev';
 
 export default defineTransformer({
 	name: 'normalize_relative_paths',
