@@ -1,31 +1,27 @@
 <!-- Stolen from github.com/danielroe/roe.dev/blob/main/app/pages/blog/[article].vue -->
 
 <script setup lang="ts">
+import { MarkdownDocument } from '@comark/vue';
+
 defineOptions({
 	inheritAttrs: false,
 });
 
-const { path } = defineProps<{
-	path: string;
-}>();
+const props = defineProps<{
+	path?: string
+}>()
 
-async function retrieve() {
-	if (import.meta.dev) {
-		const { data } = await useAsyncData(path, () =>
-			queryCollection('content').path(path).select('body').first(),
-		);
-		return data;
-	}
-	return await queryCollection('content').path(path).select('body').first();
-}
+if (!props.path) throw createError({ status: 404 });
 
-const article = await retrieve();
+const { data: doc, error } = await useFetch('/__content/doc' + props.path);
+
+if (!doc.value && !error.value) throw createError({ status: 404 });
 </script>
 
 <template>
-	<div>
-		<ContentRenderer :value="article!" tag="article" v-bind="$attrs" />
-	</div>
+	<article>
+		<MarkdownDocument :value="doc!" v-bind="$attrs" />
+	</article>
 </template>
 
 <style lang="scss" scoped>

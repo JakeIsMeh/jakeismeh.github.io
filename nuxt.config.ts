@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { globby } from 'globby';
 import fs from 'node:fs';
-import { generatePath } from './utils/contentUrl.dev';
+import { generatePath } from './utils/contentUrl';
 
 export default defineNuxtConfig({
 	future: {
@@ -69,7 +69,7 @@ export default defineNuxtConfig({
 		'@nuxt/fonts',
 		'@nuxt/image',
 		'@nuxt/icon',
-		'@nuxt/content',
+		// '@nuxt/content',
 		// 'nuxt-og-image',
 		// 'nuxt-github-pages',
 		'@nuxtjs/critters',

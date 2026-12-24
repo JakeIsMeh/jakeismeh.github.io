@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { globby } from 'globby';
-import { generatePath } from '~~/utils/contentUrl.dev';
+import { generatePath } from '~~/utils/contentUrl';
 import { defineHandler } from 'nuxt/server';
 import mime from 'mime';
 
