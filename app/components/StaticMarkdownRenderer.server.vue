@@ -29,7 +29,8 @@ const article = await retrieve();
 </template>
 
 <style lang="scss" scoped>
-article: deep() {
+// oxfmt-ignore
+article:deep() {
 	:not(div:first-child) {
 		h1,
 		h2,
