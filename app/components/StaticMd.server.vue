@@ -1,7 +1,7 @@
-<!-- Stolen from github.com/danielroe/roe.dev/blob/main/app/pages/blog/[article].vue -->
-
 <script setup lang="ts">
 import { MarkdownDocument } from '@comark/vue';
+import { Math } from '@comark/plugin-katex/vue';
+import { Icon } from '#components';
 
 defineOptions({
 	inheritAttrs: false,
@@ -26,7 +26,7 @@ if (error.value) {
 
 <template>
 	<article :class="props.class">
-		<MarkdownDocument :value="doc!" v-bind="$attrs" />
+		<MarkdownDocument :value="doc!" v-bind="$attrs" :components="{ math: Math, icon: Icon }"/>
 	</article>
 </template>
 
@@ -134,5 +134,5 @@ article:deep() {
 </style>
 
 <style>
-@import 'katex/dist/katex.css';
+@import '@comark/plugin-katex/katex.css';
 </style>

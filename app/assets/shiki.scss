@@ -24,13 +24,13 @@
 				&::before {
 					content: counter(loc);
 					counter-increment: loc;
-					width: 2.5rem;
-					padding-right: $fourth-spacing-unit;
+					width: 2ch + 3ch;
+					padding-right: 1ch;
 					display: inline-block;
 					text-align: right;
 					color: color-mix(in srgb, var(--t-text), transparent 50%);
 					border-right: 0.125em solid color-mix(in srgb, var(--t-text), transparent 50%);
-					margin-right: $fourth-spacing-unit;
+					margin-right: 1ch;
 				}
 
 				&.diff {
@@ -67,17 +67,25 @@
 				// not implemented bc nuxt content does not enable this
 				// &.highlighted-word {}
 
-				// not implemented bc nuxt content does not enable this
-				span.tab::before {
-					content: '⇥';
-					position: absolute;
-					opacity: 0.3;
-				}
+				span.indent {
+					display: inline-flex;
+					width: 4ch;
+					align-items: center;
+					justify-content: center;
 
-				span.space::before {
-					content: '·';
-					position: absolute;
-					opacity: 0.3;
+					&::before {
+						content: '⇥';
+						opacity: 0.3;
+					}
+
+					&.space {
+						width: 1ch;
+
+						&::before {
+							content: '·';
+							opacity: 0.3;
+						}
+					}
 				}
 			}
 		}

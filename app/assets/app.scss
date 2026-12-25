@@ -132,7 +132,7 @@ kbd {
 pre {
 	font-family: $mono-font-family;
 	background-color: var(--t-bg-el1);
-	// overflow: scroll;
+	overflow: scroll;
 	padding: $half-spacing-unit;
 	// margin: $half-spacing-unit 0;
 	// border-radius: $radius;
@@ -259,20 +259,26 @@ a .link-icon {
 	font-size: $base-font-size; // make sure katex size stays the same no matter the context
 }
 
-// heading-anchor
-.h-anc {
-	display: inline-block;
-	position: absolute;
-	// left: -1em;
-	font-size: 1.5rem;
-	user-select: none;
-	padding: 0;
-	margin: 0;
-	margin-left: $fourth-spacing-unit;
+h1, h2, h3, h4, h5, h6 {
+	&:has(.h-anc) {
+		position: relative;
+	}
 
-	&:hover,
-	&:focus {
-		padding: 0;
+	.h-anc {
+		display: inline-block;
+		vertical-align: middle;
+		position: absolute;
+		left: 0;
+		transform: translateX(-100%) translateY($eighth-spacing-unit);
+		align-self: center;
+		padding: 0 $eighth-spacing-unit;
+		text-decoration: none;
+		opacity: 0;
+		transition: opacity 0.16s ease;
+	}
+
+	&:hover .h-anc, .h-anc:focus {
+		opacity: 1;
 	}
 }
 

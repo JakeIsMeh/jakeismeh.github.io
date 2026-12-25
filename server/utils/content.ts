@@ -20,8 +20,8 @@ import shiki from '@comark/plugin-shiki'
 import norm_rel_srcs from './normalize_relative_srcs'
 import fallback_title from './fallback_title_plugin'
 
-import light_plus from '@shikijs/themes/light-plus';
-import monokai from '@shikijs/themes/monokai';
+import light from '@shikijs/themes/github-light';
+import dark from '@shikijs/themes/monokai';
 
 import lang_js from '@shikijs/langs/js';
 import lang_jsx from '@shikijs/langs/jsx';
@@ -40,6 +40,21 @@ import lang_cpp from '@shikijs/langs/cpp';
 import lang_csharp from '@shikijs/langs/csharp';
 import lang_swift from '@shikijs/langs/swift';
 import lang_py from '@shikijs/langs/py';
+
+import {
+	transformerMetaDiff,
+	transformerMetaErrorLevel,
+	transformerMetaFocus,
+	transformerMetaHighlight,
+	transformerNotationDiff,
+	transformerNotationErrorLevel,
+	transformerNotationFocus,
+	transformerNotationHighlight,
+	transformerRenderWhitespace,
+	transformerRenderLineNumber,
+	transformerRenderIndentGuides,
+	transformerRemoveLineBreak,
+} from '@shikijs/transformers';
 
 const exclude: string[] = [];
 
@@ -105,12 +120,15 @@ export const content = createContent({
 				hr: false,
 			}),
 			headingLinks({
+				tags: ['h1', 'h2', 'h3', 'h4'],
 				behavior: 'prepend',
+				content: [['icon', { name: 'ph:link-bold' }]],
+				props: { class: 'h-anc' }
 			}),
 			shiki({
 				themes: {
-					light: light_plus,
-					dark: monokai,
+					light: light,
+					dark: dark,
 				},
 				languages: [
 					lang_js,
@@ -130,6 +148,20 @@ export const content = createContent({
 					lang_csharp,
 					lang_swift,
 					lang_py,
+				],
+				transformers: [
+					transformerMetaDiff(),
+					transformerMetaErrorLevel(),
+					transformerMetaFocus(),
+					transformerMetaHighlight(),
+					transformerNotationDiff(),
+					transformerNotationErrorLevel(),
+					transformerNotationFocus(),
+					transformerNotationHighlight(),
+					transformerRenderWhitespace(),
+					// transformerRenderLineNumber(),
+					transformerRenderIndentGuides(),
+					transformerRemoveLineBreak(),
 				],
 			}),
 		],

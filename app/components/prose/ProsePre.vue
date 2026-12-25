@@ -1,5 +1,4 @@
 <template>
-	{{ props }}
 	<template v-if="!code || code.trim().length < 1">
 		<DevOnly>
 			<div class="devwarn">
@@ -12,12 +11,12 @@
 			<span><small>{{ $props.filename }}</small></span>
 		</div>
 		<pre
-			:class="[$props.class, { codepad: !$props.language }]"
+			:class="[$props.class, $props.language ?? 'txt' ]"
 			:start="meta?.start"
 		><slot /></pre>
 		<div class="codecorner hstack">
-			<span v-if="$props.language">
-				{{ $props.language === 'text' ? 'txt' : $props.language }}
+			<span>
+				{{ (($props.language === 'text') ? ('txt') : ($props.language)) ?? 'txt' }}
 			</span>
 			<CopyCodeSnippetButton v-load-client :code="code"/>
 		</div>
@@ -68,10 +67,6 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''))
 	.codemeta {
 		padding: $fourth-spacing-unit;
 		border-bottom: 0.125rem solid;
-	}
-
-	.codepad {
-		padding: $fourth-spacing-unit;
 	}
 
 	pre {
@@ -129,6 +124,6 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''))
 
 <style lang="scss" scoped>
 .codeblock > :deep(pre code span.line) {
-	padding-right: calc(2.5rem + v-bind(lang_len) * 1ch);
+	padding-right: calc(1.333em + $fourth-spacing-unit + $half-spacing-unit + $fourth-spacing-unit + v-bind(lang_len) * 1ch);
 }
 </style>

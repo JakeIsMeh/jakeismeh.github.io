@@ -46,7 +46,7 @@ definePageMeta({ layout: 'blank' });
 	flex: 1;
 	align-items: flex-start;
 	justify-content: center;
-	font-size: 1.75rem;
+	font-size: 1.66em;
 	padding: $half-spacing-unit 0;
 	margin: 0 auto;
 }
@@ -98,8 +98,9 @@ p.icon-link {
 }
 
 .pfp {
-	width: 17rem;
-	height: 17rem;
+	align-self: center;
+	width: 10em;
+	height: 10em;
 	border: 0.125rem solid;
 	margin: 0 .25em;
 	// border-radius: $radius;

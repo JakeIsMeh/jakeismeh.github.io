@@ -76,62 +76,19 @@ export default defineNuxtConfig({
 		'@comark/vue',
 	],
 
-	mdc: {
-		headings: {},
-	},
-
-	content: {
-		experimental: { sqliteConnector: 'native' },
-		build: {
-			transformers: ['~~/transformers/normalize_relative_paths'],
-			markdown: {
-				remarkPlugins: {
-					'remark-math': {},
-					'remark-rehype': {
-						clobberPrefix: 'fn',
-					},
-				},
-				rehypePlugins: {
-					'rehype-katex': {},
-				},
-
-				highlight: {
-					theme: {
-						default: 'light-plus',
-						d: 'monokai',
-					},
-					langs: [
-						'js',
-						'jsx',
-						'json',
-						'ts',
-						'tsx',
-						'vue',
-						'css',
-						'html',
-						'bash',
-						'md',
-						'mdc',
-						'yaml',
-						'c',
-						'cpp',
-						'csharp',
-						'swift',
-						'py',
-					],
+	runtimeConfig: {
+		public: {
+			__markdown: {
+				anchorLinks: {
+					h1: false,
+					h2: true,
+					h3: true,
+					h4: false,
+					h5: false,
+					h6: false,
 				},
 			},
-		},
-		renderer: {
-			anchorLinks: {
-				h1: false,
-				h2: true,
-				h3: true,
-				h4: false,
-				h5: false,
-				h6: false,
-			},
-		},
+		}
 	},
 
 	fonts: {

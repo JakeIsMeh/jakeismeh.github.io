@@ -23,6 +23,7 @@ export default defineContentPlugin(() => ({
 				(n) => {
 					// @ts-ignore
 					n[1].src = ctx.file!.path + generatePath(n[1].src);
+					return n;
 				},
 			)
 		})
