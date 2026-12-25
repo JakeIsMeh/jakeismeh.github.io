@@ -64,7 +64,7 @@ h1 > a {
 .header {
 	margin-bottom: $half-spacing-unit;
 	border-bottom: 0.125rem solid;
-	padding: $quarter-spacing-unit 0;
+	padding: $fourth-spacing-unit 0;
 }
 
 h1 {

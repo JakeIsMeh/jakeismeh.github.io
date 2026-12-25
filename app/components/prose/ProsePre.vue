@@ -1,5 +1,6 @@
 <template>
-	<template v-if="!$props.code || $props.code.trim().length < 1">
+	{{ props }}
+	<template v-if="!code || code.trim().length < 1">
 		<DevOnly>
 			<div class="devwarn">
 				<p>Empty code block</p>
@@ -14,49 +15,41 @@
 			:class="[$props.class, { codepad: !$props.language }]"
 			:start="meta?.start"
 		><slot /></pre>
-		<div class="codecorner hstack gap-0">
-			<span v-if="$props.language">{{
-				$props.language === 'text' ? 'txt' : $props.language
-			}}</span>
-			<CopyCodeSnippetButton nuxt-client :code="$props.code" class="copysnippet" />
+		<div class="codecorner hstack">
+			<span v-if="$props.language">
+				{{ $props.language === 'text' ? 'txt' : $props.language }}
+			</span>
+			<CopyCodeSnippetButton v-load-client :code="code"/>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-	code: {
-		type: String,
-		default: '',
+import type { ElementNode } from '@comark/vue'
+import { textContent } from '@comark/vue/utils'
+
+const props = withDefaults(
+	defineProps<{
+		__node?: ElementNode;
+		language?: string;
+		filename?: string;
+		highlights?: number[];
+		meta?: string;
+		class?: string;
+	}>(),
+	{
+		highlights: () => [],
 	},
-	language: {
-		type: String,
-		default: 'null',
-	},
-	filename: {
-		type: String,
-		default: null,
-	},
-	highlights: {
-		type: Array as () => number[],
-		default: () => [],
-	},
-	meta: {
-		type: String,
-		default: null,
-	},
-	class: {
-		type: String,
-		default: null,
-	},
-});
+);
 
 const meta = computed(() => {
 	return props.meta ? JSON.parse(props.meta) : undefined;
 });
 const lang_len = computed(() =>
-	props.language === 'text' ? 'txt'.length : props.language?.length || 0,
+	(props.language === 'text') ? 'txt'.length : (props.language?.length || 0),
 );
+
+const code = computed(() => (props.__node ? textContent(props.__node) : ''))
 </script>
 
 <style lang="scss">
@@ -73,18 +66,18 @@ const lang_len = computed(() =>
 	background-color: var(--t-bg-el1);
 
 	.codemeta {
-		padding: $quarter-spacing-unit;
+		padding: $fourth-spacing-unit;
 		border-bottom: 0.125rem solid;
 	}
 
 	.codepad {
-		padding: $quarter-spacing-unit;
+		padding: $fourth-spacing-unit;
 	}
 
 	pre {
 		display: grid;
 		background: transparent;
-		padding: $quarter-spacing-unit 0;
+		padding: $fourth-spacing-unit 0;
 		margin: 0;
 		border: none; // override global `pre` style
 		overflow-x: auto; // scroll if code block is too wide
@@ -100,10 +93,11 @@ const lang_len = computed(() =>
 			}
 		}
 		&:not(.shiki) {
-			padding: $quarter-spacing-unit $quarter-spacing-unit + $eighth-spacing-unit;
+			padding: $fourth-spacing-unit $fourth-spacing-unit + $eighth-spacing-unit;
 		}
 	}
 
+	// class is set inside CopyCodeSnippetButton.vue!!
 	.copysnippet {
 		.iconify {
 			width: 1.333em;
@@ -120,13 +114,13 @@ const lang_len = computed(() =>
 	.codecorner {
 		user-select: none;
 		position: absolute;
-		top: $quarter-spacing-unit - 2px;
-		right: $quarter-spacing-unit - 2px;
+		top: $fourth-spacing-unit - 2px;
+		right: $fourth-spacing-unit - 2px;
 		background-color: var(--t-pink-bg);
 		color: var(--t-bg);
 		// border-radius: $half-radius;
 		> span {
-			padding: 0 $eighth-spacing-unit;
+			padding: 0 $fourth-spacing-unit;
 			align-content: center;
 		}
 	}

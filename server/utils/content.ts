@@ -3,7 +3,7 @@ import fs from 'comark-content/sources/fs'
 import query from 'comark-content/plugins/sql-query'
 import sqlite from 'comark-content/database/sqlite-node'
 import linkify from '@comark/vue/plugins/linkify'
-import html from '@comark/vue/plugins/html'
+import html_plugin from '@comark/vue/plugins/html'
 import alert from '@comark/vue/plugins/alert'
 import taskList from '@comark/vue/plugins/task-list'
 import components from '@comark/vue/plugins/components'
@@ -19,6 +19,27 @@ import headingLinks from '@comark/vue/plugins/heading-links'
 import shiki from '@comark/plugin-shiki'
 import norm_rel_srcs from './normalize_relative_srcs'
 import fallback_title from './fallback_title_plugin'
+
+import light_plus from '@shikijs/themes/light-plus';
+import monokai from '@shikijs/themes/monokai';
+
+import lang_js from '@shikijs/langs/js';
+import lang_jsx from '@shikijs/langs/jsx';
+import lang_json from '@shikijs/langs/json';
+import lang_ts from '@shikijs/langs/ts';
+import lang_tsx from '@shikijs/langs/tsx';
+import lang_vue from '@shikijs/langs/vue';
+import lang_css from '@shikijs/langs/css';
+import lang_html from '@shikijs/langs/html';
+import lang_bash from '@shikijs/langs/bash';
+import lang_md from '@shikijs/langs/md';
+import lang_mdc from '@shikijs/langs/mdc';
+import lang_yaml from '@shikijs/langs/yaml';
+import lang_c from '@shikijs/langs/c';
+import lang_cpp from '@shikijs/langs/cpp';
+import lang_csharp from '@shikijs/langs/csharp';
+import lang_swift from '@shikijs/langs/swift';
+import lang_py from '@shikijs/langs/py';
 
 const exclude: string[] = [];
 
@@ -66,14 +87,16 @@ export const content = createContent({
 	],
 	markdown: {
 		plugins: [
-			linkify(),
-			html(),
+			math(),
+			linkify({
+				'fuzzyLink': true,
+			}),
+			html_plugin(),
 			alert(),
 			taskList(),
 			components(),
 			attributes(),
 			security(),
-			math(),
 			emoji(),
 			externalLinks(),
 			breaks(),
@@ -84,7 +107,31 @@ export const content = createContent({
 			headingLinks({
 				behavior: 'prepend',
 			}),
-			shiki(),
+			shiki({
+				themes: {
+					light: light_plus,
+					dark: monokai,
+				},
+				languages: [
+					lang_js,
+					lang_jsx,
+					lang_json,
+					lang_ts,
+					lang_tsx,
+					lang_vue,
+					lang_css,
+					lang_html,
+					lang_bash,
+					lang_md,
+					lang_mdc,
+					lang_yaml,
+					lang_c,
+					lang_cpp,
+					lang_csharp,
+					lang_swift,
+					lang_py,
+				],
+			}),
 		],
 	},
 });

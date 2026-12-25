@@ -17,7 +17,7 @@
 				// handle dark mode
 				@media (prefers-color-scheme: dark) {
 					span {
-						color: var(--shiki-d) !important;
+						color: var(--shiki-dark) !important;
 					}
 				}
 
@@ -25,12 +25,12 @@
 					content: counter(loc);
 					counter-increment: loc;
 					width: 2.5rem;
-					padding-right: $quarter-spacing-unit;
+					padding-right: $fourth-spacing-unit;
 					display: inline-block;
 					text-align: right;
 					color: color-mix(in srgb, var(--t-text), transparent 50%);
 					border-right: 0.125em solid color-mix(in srgb, var(--t-text), transparent 50%);
-					margin-right: $quarter-spacing-unit;
+					margin-right: $fourth-spacing-unit;
 				}
 
 				&.diff {
@@ -68,17 +68,17 @@
 				// &.highlighted-word {}
 
 				// not implemented bc nuxt content does not enable this
-				// span.tab::before {
-				//     content: '⇥';
-				//     position: absolute;
-				//     opacity: 0.3;
-				// }
+				span.tab::before {
+					content: '⇥';
+					position: absolute;
+					opacity: 0.3;
+				}
 
-				// span.space::before {
-				//     content: '·';
-				//     position: absolute;
-				//     opacity: 0.3;
-				// }
+				span.space::before {
+					content: '·';
+					position: absolute;
+					opacity: 0.3;
+				}
 			}
 		}
 

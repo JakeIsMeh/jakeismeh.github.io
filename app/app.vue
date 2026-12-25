@@ -11,7 +11,13 @@ import 'assets/app.scss';
 		<NuxtLayout>
 			<NuxtErrorBoundary>
 				<NuxtPage />
+				<template #error="{ error, clearBoundaryError }">
+					<pre>{{ error }}</pre>
+				</template>
 			</NuxtErrorBoundary>
 		</NuxtLayout>
+		<template #error="{ error, clearBoundaryError }">
+			<pre>{{ error }}</pre>
+		</template>
 	</NuxtErrorBoundary>
 </template>

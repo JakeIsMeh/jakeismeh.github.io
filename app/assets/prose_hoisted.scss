@@ -23,18 +23,18 @@ code.inline {
 	background-color: var(--t-bg-el1);
 
 	.codemeta {
-		padding: $quarter-spacing-unit;
+		padding: $fourth-spacing-unit;
 		border-bottom: 0.125rem solid;
 	}
 
 	.codepad {
-		padding: $quarter-spacing-unit;
+		padding: $fourth-spacing-unit;
 	}
 
 	pre {
 		display: grid;
 		background: transparent;
-		padding: $quarter-spacing-unit 0;
+		padding: $fourth-spacing-unit 0;
 		margin: 0;
 		border: none; // override global `pre` style
 		overflow-x: auto; // scroll if code block is too wide
@@ -50,7 +50,7 @@ code.inline {
 			}
 		}
 		&:not(.shiki) {
-			padding: $quarter-spacing-unit $quarter-spacing-unit + $eighth-spacing-unit;
+			padding: $fourth-spacing-unit $fourth-spacing-unit + $eighth-spacing-unit;
 		}
 	}
 
@@ -70,8 +70,8 @@ code.inline {
 	.codecorner {
 		user-select: none;
 		position: absolute;
-		top: $quarter-spacing-unit - 2px;
-		right: $quarter-spacing-unit - 2px;
+		top: $fourth-spacing-unit - 2px;
+		right: $fourth-spacing-unit - 2px;
 		background-color: var(--t-pink-bg);
 		color: var(--t-bg);
 		// border-radius: $half-radius;

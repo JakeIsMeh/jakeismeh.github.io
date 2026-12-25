@@ -17,6 +17,6 @@ if (error.value) {
 </script>
 
 <template>
-	<Title v-if="meta.data.title">{{ meta.data.title }}</Title>
+	<Title v-if="meta.data?.title">{{ meta.data.title }}</Title>
 	<StaticMd :path="route.path" />
 </template>

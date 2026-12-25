@@ -59,9 +59,9 @@ a:focus {
 blockquote {
 	font-size: 1.25rem;
 	@include transition(color 0.16s, background-color 0.16s, border-inline-start 0.16s);
-	padding: $quarter-spacing-unit $half-spacing-unit;
+	padding: $fourth-spacing-unit $half-spacing-unit;
 	line-height: 1.5;
-	border-inline-start: $quarter-spacing-unit solid;
+	border-inline-start: $fourth-spacing-unit solid;
 	background-color: var(--t-bg-el1);
 	// border-radius: $radius;
 }
@@ -120,7 +120,7 @@ ul.contains-task-list {
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	gap: $quarter-spacing-unit;
+	gap: $fourth-spacing-unit;
 }
 
 code,
@@ -167,7 +167,7 @@ th {
 th,
 td {
 	border: 0.125rem solid;
-	padding: $quarter-spacing-unit;
+	padding: $fourth-spacing-unit;
 }
 
 tr:nth-child(odd) {
@@ -220,7 +220,7 @@ a .link-icon {
 }
 
 .gap-1 {
-	gap: $quarter-spacing-unit;
+	gap: $fourth-spacing-unit;
 }
 
 .gap-2 {
@@ -241,7 +241,7 @@ a .link-icon {
 
 .devwarn,
 .devinfo {
-	padding: $quarter-spacing-unit;
+	padding: $fourth-spacing-unit;
 	// border-radius: $radius;
 }
 
@@ -268,7 +268,7 @@ a .link-icon {
 	user-select: none;
 	padding: 0;
 	margin: 0;
-	margin-left: $quarter-spacing-unit;
+	margin-left: $fourth-spacing-unit;
 
 	&:hover,
 	&:focus {
@@ -278,4 +278,8 @@ a .link-icon {
 
 :target {
 	scroll-margin-top: $spacing-unit;
+}
+
+.comark-content {
+	display: contents;
 }

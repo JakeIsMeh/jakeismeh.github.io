@@ -33,11 +33,9 @@ export default defineNuxtConfig({
 	devtools: { enabled: true },
 
 	experimental: {
-		componentIslands: {
-			selectiveClient: 'deep',
-			// selectiveClient: true,
-		},
-		// componentIslands: true,
+		// possibly unnecessary?
+		componentIslands: true,
+
 		defaults: {
 			nuxtLink: {
 				prefetch: true,
@@ -45,6 +43,8 @@ export default defineNuxtConfig({
 			},
 		},
 	},
+
+	components: [{ path: '~/components/prose', global: true, pathPrefix: false }, '~/components'],
 
 	hooks: {
 		async 'nitro:build:public-assets'() {

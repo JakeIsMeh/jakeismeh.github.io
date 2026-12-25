@@ -8,18 +8,24 @@ defineOptions({
 });
 
 const props = defineProps<{
-	path?: string
+	path: string
+	class?: string
 }>()
-
-if (!props.path) throw createError({ status: 404 });
 
 const { data: doc, error } = await useFetch('/__content/doc' + props.path);
 
-if (!doc.value && !error.value) throw createError({ status: 404 });
+if (error.value) {
+	throw createError({
+		status: error.value.status,
+		statusText: error.value.statusText,
+		message: error.value.message,
+		fatal: true
+	})
+}
 </script>
 
 <template>
-	<article>
+	<article :class="props.class">
 		<MarkdownDocument :value="doc!" v-bind="$attrs" />
 	</article>
 </template>
