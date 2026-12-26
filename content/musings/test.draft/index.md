@@ -40,17 +40,22 @@ currentScore = 1200 // The value of variables can change over time.
 
 let playerMessage: String // A constant with explicit type String.
 if currentScore > highScoreThreshold {
-    playerMessage = "You are a top player!"
+	playerMessage = "You are a top player!"
 } else {
-    playerMessage = "Better luck next time."
+	playerMessage = "Better luck next time."
 }
 
 print(playerMessage) // Prints "You are a top player!"
 ```
 
+<!-- oxfmt-ignore -->
 ```js [file.js]
 export default () => {
 	console.log('Cool beans');
+};
+
+export const wrong = () => {
+    console.log('space indent is criminal');
 };
 ```
 
@@ -75,11 +80,11 @@ console.log('4')
 
 ```c
 int main(int argc, char* argv[]) {
-    protyping(); // [!code highlight]
-    developing();
-    testing(); // [!code --]
-    deploying(); // [!code ++]
-    return 1; // [!code warning]
+	protyping(); // [!code highlight]
+	developing();
+	testing(); // [!code --]
+	deploying(); // [!code ++]
+	return 1; // [!code warning]
 }
 ```
 
@@ -94,7 +99,7 @@ Not a culprit to be seen
 A stack trace of desperation
 And it looks like it’s on me
 
-- Asahi Lina & Cyan Nyan
+- Hoshino Lina & Cyan Nyan
 ```
 
 ```cpp
@@ -126,43 +131,43 @@ $$\vert\overrightarrow{C}\vert =\sqrt{\vert{A}\vert^2 + 4\vert{A}\vert^2 + 4\ver
 
 $$10^2 = 5\vert{A}\vert^2 + 4\vert{A}\vert^2 + 4\vert{A}\vert^2\cos{\varTheta}$$
 
-$\vert{A}\vert = 3.56$
+Suppose $\vert{A}\vert = 3.56$. The rest is left as an exercise to the reader.
 
-$\vert{A}\vert = 7.12$
+Try again with $\vert{A}\vert = 7.12$.
 
 Angle between the two vectors:
 
-```math
+$$
 {\sin{30} = 2\sin\alpha}
 {0.5 = 2\sin\alpha}
 {\alpha = 14.477^\circ}
-```
+$$
 
-```math
+$$
 \left| \begin{array}{cc} x_{11} & x_{12} \\ x_{21} & x_{22} \end{array} \right|
-```
+$$
 
-```math
+$$
 \begin{array}{ccc}
 a = 10 \\
 b = 20 \\
 b = 2a \\
 2x^2 = 2 \cdot x^2
 \end{array}
-```
+$$
 
-```math
+$$
 \begin{array}{rcr} z & = & a \\ f(x,y,z) & = & x + y + z \end{array}
-```
+$$
 
-```math
+$$
 \left\{ \begin{array}{l}
      2x + y = 6 \\
      y = 7
  \end{array} \right.
-```
+$$
 
-**The Cauchy-Schwarz Inequality**\
+**The Cauchy-Schwarz Inequality**
 $$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
 
 $$

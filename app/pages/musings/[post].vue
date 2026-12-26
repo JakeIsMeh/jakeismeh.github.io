@@ -1,94 +1,48 @@
 <script setup lang="ts">
-import { StaticMarkdownRenderer } from '#components';
 import { formatDate } from '@vueuse/core';
+import Tags from '~/components/Tags.vue';
+import { useRoute } from '#app/composables/router';
+import { useFetch } from '#app/composables/fetch';
+import { Title, DevOnly, StaticMd, Icon, NuxtLink } from '#components';
 
-const mdr = useTemplateRef('mdr');
 const dev = import.meta.dev;
+const route = useRoute();
 
-const router = useRouter();
+const { data: article, error } = await useFetch('/__content/meta' + route.path);
 
-const key_slug = computed(() => {
-	let tmp = router.currentRoute.value.path.split('/');
-
-	tmp.shift();
-
-	// just in case there is a traling slash linked somewhere
-	if (!tmp.at(-1)) {
-		tmp.pop();
-	}
-
-	return tmp.join('-');
-});
-
-let pickArray = ['path', 'title', 'time', 'date', 'tags', 'subtitle'];
-if (dev) {
-	pickArray.push('body');
-}
-
-const { data } = await useAsyncData(
-	key_slug,
-	() =>
-		((import.meta.server || import.meta.dev) as true) &&
-		queryCollection('content')
-			.path(router.currentRoute.value.path)
-			.select(...pickArray)
-			.first(),
-);
-
-if (!data.value) {
-	throw createError({
-		statusCode: 404,
-		statusMessage: 'Page Not Found',
-		fatal: true,
-	});
-}
-
-if (dev) {
-	onMounted(async () => {
-		await nextTick();
-		watch(
-			data,
-			async () => {
-				await mdr.value?.refresh();
-			},
-			{ deep: true },
-		);
-	});
+if (error.value) {
+	throw error.value
 }
 </script>
 
 <template>
-	<template v-if="data">
-		<Title>{{ (data.title && data.title.trim()) || 'Untitled Post' }}</Title>
+	<template v-if="article.data">
+		<Title>{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}</Title>
 		<div class="vstack gap-1">
-			<h1 :class="{ devwarn: !(data.title && data.title.trim()) }">
-				{{ (data.title && data.title.trim()) || 'Untitled Post' }}
+			<h1 :class="{ devwarn: !(article.data.title && article.data.title.trim()) }">
+				{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}
 			</h1>
-			<p v-if="data.time || data.date">
-				{{ formatDate(new Date(data.time ?? data.date), 'DD MMM YYYY') }}
+			<p v-if="article.data.time || article.data.date">
+				{{ formatDate(new Date(article.data.time ?? article.data.date), 'DD MMM YYYY') }}
 			</p>
 			<DevOnly v-else>
 				<p class="devwarn">Missing date</p>
 			</DevOnly>
-			<Tags :tags="data.tags" />
-			<p v-if="data.subtitle">
-				<small><i>{{ data.subtitle }}</i></small>
+			<Tags :tags="article.data.tags" />
+			<p v-if="article.data.subtitle">
+				<small><i>{{ article.data.subtitle }}</i></small>
 			</p>
 			<DevOnly v-else>
 				<p class="devinfo">No subtitle</p>
 			</DevOnly>
 		</div>
 		<br />
-		<template v-if="dev ? data.body.value.length > 0 : true">
-			<StaticMarkdownRenderer :path="data.path!" class="vstack gap-2" ref="mdr" />
+		<template v-if="dev ? article.nodes.length > 0 : true">
+			<StaticMd :path="route.path" class="vstack gap-2" />
 		</template>
 		<template v-else>
 			<h1 class="devwarn">document is empty</h1>
 		</template>
-	</template>
-	<template v-else>
-		<NotFound />
-		<br />
 	</template>
 	<br />
 	<p>

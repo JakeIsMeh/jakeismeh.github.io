@@ -16,7 +16,7 @@ const tags_arr = castArray(props.tags);
 	@include transition(color 0.16s, background-color 0.16s);
 	font-size: 1rem;
 	// border-radius: $half-radius;
-	padding: $eighth-spacing-unit $quarter-spacing-unit;
+	padding: $eighth-spacing-unit $fourth-spacing-unit;
 	color: var(--t-bg);
 	background-color: var(--t-text);
 }

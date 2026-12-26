@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { globby } from 'globby';
 import fs from 'node:fs';
-import { generatePath } from './utils/contentUrl.dev';
+import { generatePath } from './utils/contentUrl';
 
 export default defineNuxtConfig({
 	future: {
@@ -33,11 +33,9 @@ export default defineNuxtConfig({
 	devtools: { enabled: true },
 
 	experimental: {
-		componentIslands: {
-			selectiveClient: 'deep',
-			// selectiveClient: true,
-		},
-		// componentIslands: true,
+		// possibly unnecessary?
+		componentIslands: 'v2',
+
 		defaults: {
 			nuxtLink: {
 				prefetch: true,
@@ -45,6 +43,8 @@ export default defineNuxtConfig({
 			},
 		},
 	},
+
+	components: [{ path: '~/components/prose', global: true, pathPrefix: false }, '~/components'],
 
 	hooks: {
 		async 'nitro:build:public-assets'() {
@@ -69,72 +69,30 @@ export default defineNuxtConfig({
 		'@nuxt/fonts',
 		'@nuxt/image',
 		'@nuxt/icon',
-		'@nuxt/content',
+		// '@nuxt/content',
 		// 'nuxt-og-image',
 		// 'nuxt-github-pages',
 		'@nuxtjs/critters',
+		'@comark/vue',
 	],
 
-	mdc: {
-		headings: {},
-	},
-
-	content: {
-		experimental: { sqliteConnector: 'native' },
-		build: {
-			transformers: ['~~/transformers/normalize_relative_paths'],
-			markdown: {
-				remarkPlugins: {
-					'remark-math': {},
-					'remark-rehype': {
-						clobberPrefix: 'fn',
-					},
+	runtimeConfig: {
+		public: {
+			__markdown: {
+				anchorLinks: {
+					h1: false,
+					h2: true,
+					h3: true,
+					h4: false,
+					h5: false,
+					h6: false,
 				},
-				rehypePlugins: {
-					'rehype-katex': {},
-				},
-
-				highlight: {
-					theme: {
-						default: 'light-plus',
-						d: 'monokai',
-					},
-					langs: [
-						'js',
-						'jsx',
-						'json',
-						'ts',
-						'tsx',
-						'vue',
-						'css',
-						'html',
-						'bash',
-						'md',
-						'mdc',
-						'yaml',
-						'c',
-						'cpp',
-						'csharp',
-						'swift',
-						'py',
-					],
-				},
-			},
-		},
-		renderer: {
-			anchorLinks: {
-				h1: false,
-				h2: true,
-				h3: true,
-				h4: false,
-				h5: false,
-				h6: false,
 			},
 		},
 	},
 
 	fonts: {
-		priority: ['fontsource', 'bunny', 'google'],
+		priority: ['npm'],
 		defaults: {
 			weights: ['100 1000'],
 			subsets: ['latin'],

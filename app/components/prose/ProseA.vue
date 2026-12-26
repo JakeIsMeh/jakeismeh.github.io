@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 import { hasProtocol } from 'ufo';
+import { Icon, NuxtLink } from '#components';
 
 const props = defineProps({
 	href: {

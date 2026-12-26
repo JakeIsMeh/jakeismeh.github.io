@@ -4,6 +4,9 @@
 html {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	-moz-text-size-adjust: none;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
 }
 
 * {
@@ -56,18 +59,12 @@ a:focus {
 	color: var(--c-dark-text);
 }
 
-@include media-query($on-laptop + $spacing-unit) {
-	#__nuxt {
-		margin: 0 $half-spacing-unit;
-	}
-}
-
 blockquote {
 	font-size: 1.25rem;
 	@include transition(color 0.16s, background-color 0.16s, border-inline-start 0.16s);
-	padding: $quarter-spacing-unit $half-spacing-unit;
+	padding: $fourth-spacing-unit $half-spacing-unit;
 	line-height: 1.5;
-	border-inline-start: $quarter-spacing-unit solid;
+	border-inline-start: $fourth-spacing-unit solid;
 	background-color: var(--t-bg-el1);
 	// border-radius: $radius;
 }
@@ -126,7 +123,7 @@ ul.contains-task-list {
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	gap: $quarter-spacing-unit;
+	gap: $fourth-spacing-unit;
 }
 
 code,
@@ -138,7 +135,7 @@ kbd {
 pre {
 	font-family: $mono-font-family;
 	background-color: var(--t-bg-el1);
-	// overflow: scroll;
+	overflow: scroll;
 	padding: $half-spacing-unit;
 	// margin: $half-spacing-unit 0;
 	// border-radius: $radius;
@@ -173,7 +170,7 @@ th {
 th,
 td {
 	border: 0.125rem solid;
-	padding: $quarter-spacing-unit;
+	padding: $fourth-spacing-unit;
 }
 
 tr:nth-child(odd) {
@@ -226,7 +223,7 @@ a .link-icon {
 }
 
 .gap-1 {
-	gap: $quarter-spacing-unit;
+	gap: $fourth-spacing-unit;
 }
 
 .gap-2 {
@@ -247,7 +244,7 @@ a .link-icon {
 
 .devwarn,
 .devinfo {
-	padding: $quarter-spacing-unit;
+	padding: $fourth-spacing-unit;
 	// border-radius: $radius;
 }
 
@@ -265,23 +262,39 @@ a .link-icon {
 	font-size: $base-font-size; // make sure katex size stays the same no matter the context
 }
 
-// heading-anchor
-.h-anc {
-	display: inline-block;
-	position: absolute;
-	// left: -1em;
-	font-size: 1.5rem;
-	user-select: none;
-	padding: 0;
-	margin: 0;
-	margin-left: $quarter-spacing-unit;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	&:has(.h-anc) {
+		position: relative;
+	}
 
-	&:hover,
-	&:focus {
-		padding: 0;
+	.h-anc {
+		display: inline-block;
+		vertical-align: middle;
+		position: absolute;
+		left: 0;
+		transform: translateX(-100%) translateY($eighth-spacing-unit);
+		align-self: center;
+		padding: 0 $eighth-spacing-unit;
+		text-decoration: none;
+		opacity: 0;
+		transition: opacity 0.16s ease;
+	}
+
+	&:hover .h-anc,
+	.h-anc:focus {
+		opacity: 1;
 	}
 }
 
 :target {
 	scroll-margin-top: $spacing-unit;
+}
+
+.comark-content {
+	display: contents;
 }

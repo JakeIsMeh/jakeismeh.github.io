@@ -1,31 +1,37 @@
-<!-- Stolen from github.com/danielroe/roe.dev/blob/main/app/pages/blog/[article].vue -->
-
 <script setup lang="ts">
+import { MarkdownDocument } from '@comark/vue';
+import { Math } from '@comark/plugin-katex/vue';
+import { Icon, ProsePre } from '#components';
+import { useFetch } from '#app/composables/fetch';
+
 defineOptions({
 	inheritAttrs: false,
 });
 
-const { path } = defineProps<{
+const props = defineProps<{
 	path: string;
+	class?: string;
 }>();
 
-async function retrieve() {
-	if (import.meta.dev) {
-		const { data } = await useAsyncData(path, () =>
-			queryCollection('content').path(path).select('body').first(),
-		);
-		return data;
-	}
-	return await queryCollection('content').path(path).select('body').first();
+if (!props.path) {
+	throw new Error('StaticMd missing props')
 }
 
-const article = await retrieve();
+const { data: doc, error } = await useFetch('/__content/doc' + props.path);
+
+if (error.value) {
+	throw error.value;
+}
 </script>
 
 <template>
-	<div>
-		<ContentRenderer :value="article!" tag="article" v-bind="$attrs" />
-	</div>
+	<article :class="props.class">
+		<MarkdownDocument
+			:value="doc!"
+			v-bind="$attrs"
+			:components="{ math: Math, icon: Icon, pre: ProsePre }"
+		/>
+	</article>
 </template>
 
 <style lang="scss" scoped>
@@ -129,8 +135,4 @@ article:deep() {
 	//     }
 	// }
 }
-</style>
-
-<style>
-@import 'katex/dist/katex.css';
 </style>

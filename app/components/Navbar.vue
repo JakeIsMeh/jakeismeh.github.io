@@ -1,5 +1,8 @@
 <script setup>
 import { onClickOutside } from '@vueuse/core';
+import { useRouter } from '#app/composables/router';
+import { ref } from 'vue';
+import { NuxtLink, Icon } from '#components';
 
 const router = useRouter();
 const checked = ref(false);
@@ -64,7 +67,7 @@ h1 > a {
 .header {
 	margin-bottom: $half-spacing-unit;
 	border-bottom: 0.125rem solid;
-	padding: $quarter-spacing-unit 0;
+	padding: $fourth-spacing-unit 0;
 }
 
 h1 {

@@ -1,35 +1,19 @@
 <script setup lang="ts">
-const router = useRouter();
+import { MarkdownDocument } from '@comark/vue';
+import { useRoute } from '#app/composables/router';
+import { useFetch } from '#app/composables/fetch';
+import { Title, StaticMd } from '#components';
 
-const key_slug = computed(() => {
-	let tmp = router.currentRoute.value.path.split('/');
+const route = useRoute();
 
-	tmp.shift();
+const { data: meta, error } = await useFetch('/__content/meta' + route.path);
 
-	// just in case there is a traling slash linked somewhere
-	if (!tmp.at(-1)) {
-		tmp.pop();
-	}
-
-	return tmp.join('-');
-});
-
-const { data: page } = await useAsyncData(
-	key_slug,
-	() =>
-		((import.meta.server || import.meta.dev) as true) &&
-		queryCollection('content').path(router.currentRoute.value.path).first(),
-);
+if (error.value) {
+	throw error.value;
+}
 </script>
 
 <template>
-	<template v-if="page">
-		<Title>{{ page.title }}</Title>
-		<template v-if="!!page.body">
-			<StaticMarkdownRenderer :path="page.path" />
-		</template>
-	</template>
-	<template v-else>
-		<NotFound />
-	</template>
+	<Title v-if="meta.data?.title">{{ meta.data.title }}</Title>
+	<StaticMd :path="route.path" />
 </template>

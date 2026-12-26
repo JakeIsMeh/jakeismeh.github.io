@@ -1,6 +1,12 @@
 <script setup>
 import 'assets/app.scss';
-// import "assets/prose_hoisted.scss"
+import {
+	NuxtRouteAnnouncer,
+	NuxtLoadingIndicator,
+	NuxtPage,
+	NuxtErrorBoundary,
+	NuxtLayout,
+} from '#components';
 // defineOgImage('template')
 </script>
 
@@ -11,7 +17,13 @@ import 'assets/app.scss';
 		<NuxtLayout>
 			<NuxtErrorBoundary>
 				<NuxtPage />
+				<template #error="{ error, clearBoundaryError }">
+					<pre>{{ error }}</pre>
+				</template>
 			</NuxtErrorBoundary>
 		</NuxtLayout>
+		<template #error="{ error, clearBoundaryError }">
+			<pre>{{ error }}</pre>
+		</template>
 	</NuxtErrorBoundary>
 </template>
