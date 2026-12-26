@@ -13,6 +13,10 @@ const props = defineProps<{
 	class?: string;
 }>();
 
+if (!props.path) {
+	throw new Error('StaticMd missing props')
+}
+
 const { data: doc, error } = await useFetch('/__content/doc' + props.path);
 
 if (error.value) {
