@@ -88,7 +88,7 @@ export default defineNuxtConfig({
 					h6: false,
 				},
 			},
-		}
+		},
 	},
 
 	fonts: {

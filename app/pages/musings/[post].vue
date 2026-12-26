@@ -11,16 +11,16 @@ if (error.value) {
 		status: error.value.status,
 		statusText: error.value.statusText,
 		message: error.value.message,
-		fatal: true
-	})
+		fatal: true,
+	});
 }
 </script>
 
 <template>
 	<template v-if="article.data">
-		 <Title>{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}</Title>
+		<Title>{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}</Title>
 		<div class="vstack gap-1">
-			 <h1 :class="{ devwarn: !(article.data.title && article.data.title.trim()) }">
+			<h1 :class="{ devwarn: !(article.data.title && article.data.title.trim()) }">
 				{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}
 			</h1>
 			<p v-if="article.data.time || article.data.date">
@@ -39,7 +39,7 @@ if (error.value) {
 		</div>
 		<br />
 		<template v-if="dev ? article.nodes.length > 0 : true">
-			 <StaticMd :path="route.path" class="vstack gap-2"/>
+			<StaticMd :path="route.path" class="vstack gap-2" />
 		</template>
 		<template v-else>
 			<h1 class="devwarn">document is empty</h1>

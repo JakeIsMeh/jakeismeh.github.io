@@ -11,21 +11,21 @@
 			<span><small>{{ $props.filename }}</small></span>
 		</div>
 		<pre
-			:class="[$props.class, { codepad: !$props.language } ]"
+			:class="[$props.class, { codepad: !$props.language }]"
 			:start="meta?.start"
 		><slot /></pre>
 		<div class="codecorner hstack">
 			<span v-if="!!$props.language">
-				{{ ($props.language === 'text') ? ('txt') : ($props.language) }}
+				{{ $props.language === 'text' ? 'txt' : $props.language }}
 			</span>
-			<CopyCodeSnippetButton v-load-client :code="code"/>
+			<CopyCodeSnippetButton v-load-client :code="code" />
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-import type { ElementNode } from '@comark/vue'
-import { textContent } from '@comark/vue/utils'
+import type { ElementNode } from '@comark/vue';
+import { textContent } from '@comark/vue/utils';
 
 const props = withDefaults(
 	defineProps<{
@@ -45,10 +45,10 @@ const meta = computed(() => {
 	return props.meta ? JSON.parse(props.meta) : undefined;
 });
 const lang_len = computed(() =>
-	(props.language === 'text') ? 'txt'.length : (props.language?.length || 0),
+	props.language === 'text' ? 'txt'.length : props.language?.length || 0,
 );
 
-const code = computed(() => (props.__node ? textContent(props.__node) : ''))
+const code = computed(() => (props.__node ? textContent(props.__node) : ''));
 </script>
 
 <style lang="scss">
@@ -128,6 +128,9 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''))
 
 <style lang="scss" scoped>
 .codeblock > :deep(pre code span.line) {
-	padding-right: calc(1.333em + $fourth-spacing-unit + $half-spacing-unit + $fourth-spacing-unit + v-bind(lang_len) * 1ch);
+	padding-right: calc(
+		1.333em + $fourth-spacing-unit + $half-spacing-unit + $fourth-spacing-unit +
+			v-bind(lang_len) * 1ch
+	);
 }
 </style>

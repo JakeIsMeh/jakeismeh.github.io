@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MarkdownDocument } from '@comark/vue'
+import { MarkdownDocument } from '@comark/vue';
 
 const route = useRoute();
 
@@ -10,10 +10,9 @@ if (error.value) {
 		status: error.value.status,
 		statusText: error.value.statusText,
 		message: error.value.message,
-		fatal: true
-	})
+		fatal: true,
+	});
 }
-
 </script>
 
 <template>

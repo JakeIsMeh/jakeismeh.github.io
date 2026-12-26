@@ -74,7 +74,7 @@ h1 > a {
 a.nav-link {
 	font-size: 1.25em;
 	display: inline-flex;
-	vertical-align:middle;
+	vertical-align: middle;
 	align-items: center;
 	color: var(--t-text);
 	line-height: $base-line-height;
@@ -102,7 +102,7 @@ p.icon-link {
 	width: 10em;
 	height: 10em;
 	border: 0.125rem solid;
-	margin: 0 .25em;
+	margin: 0 0.25em;
 	// border-radius: $radius;
 	background-color: var(--t-pink);
 }

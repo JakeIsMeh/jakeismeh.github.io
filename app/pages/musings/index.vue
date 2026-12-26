@@ -8,10 +8,9 @@ if (error.value) {
 		status: error.value.status,
 		statusText: error.value.statusText,
 		message: error.value.message,
-		fatal: true
-	})
+		fatal: true,
+	});
 }
-
 </script>
 
 <template>
@@ -25,12 +24,19 @@ if (error.value) {
 					<NuxtLink
 						:to="article.path"
 						:class="{ devwarn: !(article.data.title && article.data.title.trim()) }"
-						>{{ (article.data.title && article.data.title.trim()) || 'Untitled Post' }}</NuxtLink
+						>{{
+							(article.data.title && article.data.title.trim()) || 'Untitled Post'
+						}}</NuxtLink
 					>
 				</h2>
 				<span class="hstack gap-1 f-ai-bl">
 					<span v-if="article.data.time || article.data.date">
-						{{ formatDate(new Date(article.data.time ?? article.data.date), 'DD MMM YYYY') }}
+						{{
+							formatDate(
+								new Date(article.data.time ?? article.data.date),
+								'DD MMM YYYY',
+							)
+						}}
 					</span>
 					<DevOnly v-else>
 						<p class="devwarn">Missing date</p>

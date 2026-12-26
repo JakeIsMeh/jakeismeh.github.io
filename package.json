@@ -32,6 +32,7 @@
 		"globby": "^17.0.0",
 		"jiti": "^2.7.0",
 		"mime": "^4.1.2",
+		"nitro": "^3.0.26122300",
 		"nuxt": "npm:nuxt@5.0.0-alpha.1",
 		"nuxt-github-pages": "^1.5.0",
 		"nuxt-og-image": "5.1.9",
@@ -46,8 +47,5 @@
 		"unstorage": "^1.17.6",
 		"vue": "^3.5.48",
 		"vue-router": "^5.7.7"
-	},
-	"dependencies": {
-		"nitro": "^3.0.26122300"
 	}
 }

@@ -262,7 +262,12 @@ a .link-icon {
 	font-size: $base-font-size; // make sure katex size stays the same no matter the context
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	&:has(.h-anc) {
 		position: relative;
 	}
@@ -280,7 +285,8 @@ h1, h2, h3, h4, h5, h6 {
 		transition: opacity 0.16s ease;
 	}
 
-	&:hover .h-anc, .h-anc:focus {
+	&:hover .h-anc,
+	.h-anc:focus {
 		opacity: 1;
 	}
 }

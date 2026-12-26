@@ -8,9 +8,9 @@ defineOptions({
 });
 
 const props = defineProps<{
-	path: string
-	class?: string
-}>()
+	path: string;
+	class?: string;
+}>();
 
 const { data: doc, error } = await useFetch('/__content/doc' + props.path);
 
@@ -19,14 +19,14 @@ if (error.value) {
 		status: error.value.status,
 		statusText: error.value.statusText,
 		message: error.value.message,
-		fatal: true
-	})
+		fatal: true,
+	});
 }
 </script>
 
 <template>
 	<article :class="props.class">
-		<MarkdownDocument :value="doc!" v-bind="$attrs" :components="{ math: Math, icon: Icon }"/>
+		<MarkdownDocument :value="doc!" v-bind="$attrs" :components="{ math: Math, icon: Icon }" />
 	</article>
 </template>
 

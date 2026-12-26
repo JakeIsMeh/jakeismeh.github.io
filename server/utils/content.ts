@@ -1,24 +1,24 @@
-import { createContent } from 'comark-content'
-import fs from 'comark-content/sources/fs'
-import query from 'comark-content/plugins/sql-query'
-import sqlite from 'comark-content/database/sqlite-node'
-import linkify from '@comark/vue/plugins/linkify'
-import html_plugin from '@comark/vue/plugins/html'
-import alert from '@comark/vue/plugins/alert'
-import taskList from '@comark/vue/plugins/task-list'
-import components from '@comark/vue/plugins/components'
-import attributes from '@comark/vue/plugins/attributes'
-import security from '@comark/vue/plugins/security'
-import math from '@comark/plugin-katex'
-import emoji from '@comark/vue/plugins/emoji'
-import externalLinks from '@comark/vue/plugins/external-links'
-import breaks from '@comark/vue/plugins/breaks'
-import toc from '@comark/vue/plugins/toc'
-import footnotes from '@comark/vue/plugins/footnotes'
-import headingLinks from '@comark/vue/plugins/heading-links'
-import shiki from '@comark/plugin-shiki'
-import norm_rel_srcs from './normalize_relative_srcs'
-import fallback_title from './fallback_title_plugin'
+import { createContent } from 'comark-content';
+import fs from 'comark-content/sources/fs';
+import query from 'comark-content/plugins/sql-query';
+import sqlite from 'comark-content/database/sqlite-node';
+import linkify from '@comark/vue/plugins/linkify';
+import html_plugin from '@comark/vue/plugins/html';
+import alert from '@comark/vue/plugins/alert';
+import taskList from '@comark/vue/plugins/task-list';
+import components from '@comark/vue/plugins/components';
+import attributes from '@comark/vue/plugins/attributes';
+import security from '@comark/vue/plugins/security';
+import math from '@comark/plugin-katex';
+import emoji from '@comark/vue/plugins/emoji';
+import externalLinks from '@comark/vue/plugins/external-links';
+import breaks from '@comark/vue/plugins/breaks';
+import toc from '@comark/vue/plugins/toc';
+import footnotes from '@comark/vue/plugins/footnotes';
+import headingLinks from '@comark/vue/plugins/heading-links';
+import shiki from '@comark/plugin-shiki';
+import norm_rel_srcs from './normalize_relative_srcs';
+import fallback_title from './fallback_title_plugin';
 
 import light from '@shikijs/themes/github-light';
 import dark from '@shikijs/themes/monokai';
@@ -59,7 +59,7 @@ import {
 const exclude: string[] = [];
 
 if (!import.meta.dev) {
-	exclude.push('**/*.draft.md')
+	exclude.push('**/*.draft.md');
 }
 
 export const content = createContent({
@@ -75,10 +75,7 @@ export const content = createContent({
 					type: 'string',
 				},
 				tags: {
-					anyOf: [
-						{ type: 'array', items: { type: 'string' } },
-						{ type: 'string' },
-					],
+					anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'string' }],
 				},
 				time: {
 					anyOf: [
@@ -93,10 +90,12 @@ export const content = createContent({
 					],
 				},
 			},
-		}
+		},
 	}),
 	plugins: [
-		norm_rel_srcs(), fallback_title(), query({
+		norm_rel_srcs(),
+		fallback_title(),
+		query({
 			database: sqlite(),
 		}),
 	],
@@ -104,7 +103,7 @@ export const content = createContent({
 		plugins: [
 			math(),
 			linkify({
-				'fuzzyLink': true,
+				fuzzyLink: true,
 			}),
 			html_plugin(),
 			alert(),
@@ -125,7 +124,7 @@ export const content = createContent({
 				tags: ['h1', 'h2', 'h3', 'h4'],
 				behavior: 'prepend',
 				content: [['icon', { name: 'ph:link-bold' }]],
-				props: { class: 'h-anc' }
+				props: { class: 'h-anc' },
 			}),
 			shiki({
 				themes: {
