@@ -69,11 +69,10 @@ export default defineNuxtConfig({
 		'@nuxt/fonts',
 		'@nuxt/image',
 		'@nuxt/icon',
-		// '@nuxt/content',
 		// 'nuxt-og-image',
-		// 'nuxt-github-pages',
 		'@nuxtjs/critters',
 		'@comark/vue',
+		'@nuxt/devtools',
 	],
 
 	runtimeConfig: {

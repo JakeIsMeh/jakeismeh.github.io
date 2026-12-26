@@ -12,16 +12,15 @@
 		"lint": "oxlint --type-aware",
 		"lint:fix": "oxlint --type-aware --fix"
 	},
-	"dependencies": {
-		"@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
-		"@fontsource-variable/jetbrains-mono": "^5.3.1",
-		"@fontsource-variable/manrope": "^5.3.2"
-	},
 	"devDependencies": {
 		"@comark/plugin-katex": "^0.11.0",
 		"@comark/plugin-shiki": "^0.11.0",
 		"@comark/vue": "^0.11.0",
+		"@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@fontsource-variable/manrope": "^5.3.2",
 		"@iconify-json/ph": "^1.2.2",
+		"@nuxt/devtools": "4.4.0",
 		"@nuxt/fonts": "^1.2.2",
 		"@nuxt/icon": "^2.6.5",
 		"@nuxt/image": "^2.2.1",
@@ -40,17 +39,13 @@
 		"mime": "^4.1.2",
 		"nitro": "^3.0.26122300",
 		"nuxt": "npm:nuxt@5.0.0-alpha.1",
-		"nuxt-github-pages": "^1.5.0",
 		"nuxt-og-image": "5.1.9",
 		"oxfmt": "^0.84.0",
 		"oxlint": "^1.99.0",
-		"rehype-katex": "^7.0.1",
-		"remark-math": "^6.0.0",
 		"sass-embedded": "^2.3.0",
 		"slugify": "^1.6.9",
 		"ufo": "^1.6.4",
-		"unenv": "^1.10.0",
-		"unstorage": "^1.17.6",
+		"vite": "^8.4.5",
 		"vue": "^3.5.48",
 		"vue-router": "^5.7.7"
 	}
