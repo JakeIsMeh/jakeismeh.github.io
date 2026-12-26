@@ -15,6 +15,6 @@ but! this site is decked out in markdown features. $$\LaTeX$$ actually works, an
 #include <fmt/base.h>
 
 int main() {
-  fmt::print("we get code blocks with highlighting!");
+	fmt::print("we get code blocks with highlighting!");
 }
 ```

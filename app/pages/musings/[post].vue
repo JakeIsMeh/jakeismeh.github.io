@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { formatDate } from '@vueuse/core';
+import Tags from '~/components/Tags.vue';
+import { useRoute } from '#app/composables/router';
+import { useFetch } from '#app/composables/fetch';
+import { createError } from '#app/composables/error';
+import { Title, DevOnly, StaticMd, Icon, NuxtLink } from '#components';
 
 const dev = import.meta.dev;
 const route = useRoute();

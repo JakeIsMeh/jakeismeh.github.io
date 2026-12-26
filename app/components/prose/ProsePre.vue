@@ -26,6 +26,9 @@
 <script setup lang="ts">
 import type { ElementNode } from '@comark/vue';
 import { textContent } from '@comark/vue/utils';
+import CopyCodeSnippetButton from '~/components/CopyCodeSnippetButton.vue';
+import { computed } from 'vue';
+import { DevOnly } from '#components';
 
 const props = withDefaults(
 	defineProps<{

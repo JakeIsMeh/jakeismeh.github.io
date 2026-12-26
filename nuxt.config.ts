@@ -34,7 +34,7 @@ export default defineNuxtConfig({
 
 	experimental: {
 		// possibly unnecessary?
-		componentIslands: true,
+		componentIslands: 'v2',
 
 		defaults: {
 			nuxtLink: {
@@ -92,7 +92,7 @@ export default defineNuxtConfig({
 	},
 
 	fonts: {
-		priority: ['fontsource', 'bunny', 'google'],
+		priority: ['npm'],
 		defaults: {
 			weights: ['100 1000'],
 			subsets: ['latin'],

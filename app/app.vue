@@ -1,5 +1,12 @@
 <script setup>
 import 'assets/app.scss';
+import {
+	NuxtRouteAnnouncer,
+	NuxtLoadingIndicator,
+	NuxtPage,
+	NuxtErrorBoundary,
+	NuxtLayout,
+} from '#components';
 // import "assets/prose_hoisted.scss"
 // defineOgImage('template')
 </script>

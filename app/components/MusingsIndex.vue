@@ -1,5 +1,8 @@
 <script setup>
 import { formatDate } from '@vueuse/core';
+import Tags from '~/components/Tags.vue';
+import { useAsyncData } from '#app/composables/asyncData';
+import { NuxtLink, DevOnly } from '#components';
 
 const { data } = await useAsyncData('musings-list', () => {
 	let q = queryCollection('content')

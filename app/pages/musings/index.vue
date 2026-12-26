@@ -1,5 +1,9 @@
 <script setup>
 import { formatDate } from '@vueuse/core';
+import Tags from '~/components/Tags.vue';
+import { useFetch } from '#app/composables/fetch';
+import { createError } from '#app/composables/error';
+import { Title, NuxtLink, DevOnly } from '#components';
 
 const { data, error } = await useFetch('/__content/list_folder');
 

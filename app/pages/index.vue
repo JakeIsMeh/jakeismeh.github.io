@@ -1,4 +1,8 @@
 <script setup>
+import IconExtLink from '~/components/IconExtLink.vue';
+import { definePageMeta } from '#app/composables/pages';
+import { NuxtImg, NuxtLink, Icon } from '#components';
+
 definePageMeta({ layout: 'blank' });
 </script>
 

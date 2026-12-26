@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { MarkdownDocument } from '@comark/vue';
+import { useRoute } from '#app/composables/router';
+import { useFetch } from '#app/composables/fetch';
+import { createError } from '#app/composables/error';
+import { Title, StaticMd } from '#components';
 
 const route = useRoute();
 

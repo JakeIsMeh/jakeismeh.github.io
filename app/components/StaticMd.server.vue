@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { MarkdownDocument } from '@comark/vue';
 import { Math } from '@comark/plugin-katex/vue';
-import { Icon } from '#components';
+import { Icon, ProsePre } from '#components';
+import { useFetch } from '#app/composables/fetch';
+import { createError } from '#app/composables/error';
 
 defineOptions({
 	inheritAttrs: false,
@@ -26,7 +28,11 @@ if (error.value) {
 
 <template>
 	<article :class="props.class">
-		<MarkdownDocument :value="doc!" v-bind="$attrs" :components="{ math: Math, icon: Icon }" />
+		<MarkdownDocument
+			:value="doc!"
+			v-bind="$attrs"
+			:components="{ math: Math, icon: Icon, pre: ProsePre }"
+		/>
 	</article>
 </template>
 
@@ -131,8 +137,4 @@ article:deep() {
 	//     }
 	// }
 }
-</style>
-
-<style>
-@import '@comark/plugin-katex/katex.css';
 </style>

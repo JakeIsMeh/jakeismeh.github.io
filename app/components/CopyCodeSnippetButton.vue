@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core';
+import { Icon } from '#components';
 
 const props = defineProps({
 	code: {

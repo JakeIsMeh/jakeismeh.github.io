@@ -40,17 +40,22 @@ currentScore = 1200 // The value of variables can change over time.
 
 let playerMessage: String // A constant with explicit type String.
 if currentScore > highScoreThreshold {
-    playerMessage = "You are a top player!"
+	playerMessage = "You are a top player!"
 } else {
-    playerMessage = "Better luck next time."
+	playerMessage = "Better luck next time."
 }
 
 print(playerMessage) // Prints "You are a top player!"
 ```
 
+<!-- oxfmt-ignore -->
 ```js [file.js]
 export default () => {
 	console.log('Cool beans');
+};
+
+export const wrong = () => {
+    console.log('space indent is criminal');
 };
 ```
 
@@ -75,11 +80,11 @@ console.log('4')
 
 ```c
 int main(int argc, char* argv[]) {
-    protyping(); // [!code highlight]
-    developing();
-    testing(); // [!code --]
-    deploying(); // [!code ++]
-    return 1; // [!code warning]
+	protyping(); // [!code highlight]
+	developing();
+	testing(); // [!code --]
+	deploying(); // [!code ++]
+	return 1; // [!code warning]
 }
 ```
 

@@ -1,5 +1,8 @@
 <script setup>
 import { onClickOutside } from '@vueuse/core';
+import { useRouter } from '#app/composables/router';
+import { ref } from 'vue';
+import { NuxtLink, Icon } from '#components';
 
 const router = useRouter();
 const checked = ref(false);
