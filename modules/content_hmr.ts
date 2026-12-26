@@ -1,4 +1,3 @@
-// modules/content-hmr.ts
 import { defineNuxtModule } from 'nuxt/kit';
 import { generatePath } from '~~/utils/contentUrl';
 
@@ -12,7 +11,7 @@ export default defineNuxtModule({
 		nuxt.hook('components:extend', (components) => {
 			const target = components.find((c) => c.pascalName === 'StaticMd')
 			if (target) {
-				// 1. Register the original .server.vue under an internal name
+				// register the original with an internal name
 				components.push({
 					...target,
 					pascalName: 'RealStaticMd',
@@ -20,7 +19,7 @@ export default defineNuxtModule({
 					mode: 'server',
 				});
 
-				// 2. Point the public name to the dev wrapper
+				// point the public name to the dev wrapper
 				target.filePath = '~/components/DevStaticMd.vue';
 				target.mode = 'all';
 			}

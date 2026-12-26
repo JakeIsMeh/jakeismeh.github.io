@@ -3,7 +3,7 @@ defineOptions({ inheritAttrs: false })
 
 const attrs = useAttrs()
 
-// timestamp as key for refresh
+// timestamp as refresh key
 const ts = ref(0)
 
 if (import.meta.hot) {

@@ -34,7 +34,7 @@ export default defineNuxtConfig({
 
 	experimental: {
 		// possibly unnecessary?
-		componentIslands: 'v2',
+		componentIslands: true,
 
 		defaults: {
 			nuxtLink: {
