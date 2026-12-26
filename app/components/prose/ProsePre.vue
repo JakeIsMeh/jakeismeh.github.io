@@ -11,12 +11,12 @@
 			<span><small>{{ $props.filename }}</small></span>
 		</div>
 		<pre
-			:class="[$props.class, $props.language ?? 'txt' ]"
+			:class="[$props.class, { codepad: !$props.language } ]"
 			:start="meta?.start"
 		><slot /></pre>
 		<div class="codecorner hstack">
-			<span>
-				{{ (($props.language === 'text') ? ('txt') : ($props.language)) ?? 'txt' }}
+			<span v-if="!!$props.language">
+				{{ ($props.language === 'text') ? ('txt') : ($props.language) }}
 			</span>
 			<CopyCodeSnippetButton v-load-client :code="code"/>
 		</div>
@@ -67,6 +67,10 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''))
 	.codemeta {
 		padding: $fourth-spacing-unit;
 		border-bottom: 0.125rem solid;
+	}
+
+	.codepad {
+		padding: $fourth-spacing-unit $half-spacing-unit;
 	}
 
 	pre {

@@ -118,6 +118,8 @@ export const content = createContent({
 			toc(),
 			footnotes({
 				hr: false,
+				// @ts-ignore
+				backRef: ['icon', { name: 'ph:arrow-u-down-left-bold' }],
 			}),
 			headingLinks({
 				tags: ['h1', 'h2', 'h3', 'h4'],

@@ -2,7 +2,7 @@
 @use '@picocss/pico/scss/colors' as *;
 
 %shiki {
-	& > pre {
+	& > pre:not(.codepad) {
 		counter-reset: loc;
 		// TODO: doesn't work for some reason :sob:
 		counter-increment: loc calc(attr(start number, 1) - 1);
