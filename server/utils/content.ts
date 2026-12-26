@@ -121,7 +121,7 @@ export const content = createContent({
 				backRef: ['icon', { name: 'ph:arrow-u-down-left-bold' }],
 			}),
 			headingLinks({
-				tags: ['h1', 'h2', 'h3', 'h4'],
+				tags: ['h2', 'h3', 'h4'],
 				behavior: 'prepend',
 				content: [['icon', { name: 'ph:link-bold' }]],
 				props: { class: 'h-anc' },
