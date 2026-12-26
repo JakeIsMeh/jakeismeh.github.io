@@ -112,7 +112,7 @@ export const content = createContent({
 			attributes(),
 			security(),
 			emoji(),
-			externalLinks(),
+			externalLinks({target: '_blank'}),
 			breaks(),
 			toc(),
 			footnotes({
