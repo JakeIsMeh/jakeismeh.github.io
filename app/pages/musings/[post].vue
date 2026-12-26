@@ -3,7 +3,6 @@ import { formatDate } from '@vueuse/core';
 import Tags from '~/components/Tags.vue';
 import { useRoute } from '#app/composables/router';
 import { useFetch } from '#app/composables/fetch';
-import { createError } from '#app/composables/error';
 import { Title, DevOnly, StaticMd, Icon, NuxtLink } from '#components';
 
 const dev = import.meta.dev;
@@ -12,12 +11,7 @@ const route = useRoute();
 const { data: article, error } = await useFetch('/__content/meta' + route.path);
 
 if (error.value) {
-	throw createError({
-		status: error.value.status,
-		statusText: error.value.statusText,
-		message: error.value.message,
-		fatal: true,
-	});
+	throw error.value
 }
 </script>
 

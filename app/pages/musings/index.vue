@@ -2,18 +2,12 @@
 import { formatDate } from '@vueuse/core';
 import Tags from '~/components/Tags.vue';
 import { useFetch } from '#app/composables/fetch';
-import { createError } from '#app/composables/error';
 import { Title, NuxtLink, DevOnly } from '#components';
 
 const { data, error } = await useFetch('/__content/list_folder');
 
 if (error.value) {
-	throw createError({
-		status: error.value.status,
-		statusText: error.value.statusText,
-		message: error.value.message,
-		fatal: true,
-	});
+	throw error.value
 }
 </script>
 

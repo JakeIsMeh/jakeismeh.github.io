@@ -3,7 +3,6 @@ import { MarkdownDocument } from '@comark/vue';
 import { Math } from '@comark/plugin-katex/vue';
 import { Icon, ProsePre } from '#components';
 import { useFetch } from '#app/composables/fetch';
-import { createError } from '#app/composables/error';
 
 defineOptions({
 	inheritAttrs: false,
@@ -17,12 +16,7 @@ const props = defineProps<{
 const { data: doc, error } = await useFetch('/__content/doc' + props.path);
 
 if (error.value) {
-	throw createError({
-		status: error.value.status,
-		statusText: error.value.statusText,
-		message: error.value.message,
-		fatal: true,
-	});
+	throw error.value;
 }
 </script>
 
