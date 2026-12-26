@@ -50,7 +50,7 @@ a:visited {
 	color: var(--t-pink-text);
 	padding: 0.125em 0.25em;
 	margin: -0.125em -0.25em;
-	// border-radius: $radius;
+	border-radius: $half-radius;
 }
 
 a:hover,
@@ -66,7 +66,7 @@ blockquote {
 	line-height: 1.5;
 	border-inline-start: $fourth-spacing-unit solid;
 	background-color: var(--t-bg-el1);
-	// border-radius: $radius;
+	border-radius: $radius;
 }
 
 h1,
@@ -91,7 +91,7 @@ select {
 	color: var(--t-text);
 	background-color: var(--t-bg-el1);
 	border: 0.125rem solid;
-	// border-radius: $half-radius;
+	border-radius: $half-radius;
 }
 
 button,
@@ -138,7 +138,7 @@ pre {
 	overflow: scroll;
 	padding: $half-spacing-unit;
 	// margin: $half-spacing-unit 0;
-	// border-radius: $radius;
+	border-radius: $radius;
 	border: 0.125rem solid;
 }
 
@@ -150,7 +150,7 @@ video {
 
 table {
 	border-collapse: collapse;
-	// border-radius: $radius;
+	border-radius: $radius;
 	border: 0.125rem solid;
 
 	// does not work :(
@@ -245,7 +245,7 @@ a .link-icon {
 .devwarn,
 .devinfo {
 	padding: $fourth-spacing-unit;
-	// border-radius: $radius;
+	border-radius: $radius;
 }
 
 .devwarn {
@@ -282,7 +282,7 @@ h6 {
 		padding: 0 $eighth-spacing-unit;
 		text-decoration: none;
 		opacity: 0;
-		transition: opacity 0.16s ease;
+		@include transition(opacity 0.16s ease);
 	}
 
 	&:hover .h-anc,

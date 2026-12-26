@@ -64,7 +64,7 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''));
 	color: var(--t-text);
 	position: relative;
 	border: 0.125rem solid;
-	// border-radius: $radius;
+	border-radius: $radius;
 	background-color: var(--t-bg-el1);
 
 	.codemeta {
@@ -110,7 +110,7 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''));
 	}
 
 	span + .copysnippet {
-		// border-radius: 0 $half-radius $half-radius 0;
+		border-radius: 0 $half-radius $half-radius 0;
 	}
 
 	.codecorner {
@@ -120,7 +120,7 @@ const code = computed(() => (props.__node ? textContent(props.__node) : ''));
 		right: $fourth-spacing-unit - 2px;
 		background-color: var(--t-pink-bg);
 		color: var(--t-bg);
-		// border-radius: $half-radius;
+		border-radius: $half-radius;
 		> span {
 			padding: 0 $fourth-spacing-unit;
 			align-content: center;

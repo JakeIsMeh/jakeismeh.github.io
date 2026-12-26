@@ -55,7 +55,7 @@ article:deep() {
 	.footnotes {
 		// font-size: 0.85em;
 		border: 0.125rem solid;
-		// border-radius: $radius;
+		border-radius: $radius;
 		background-color: var(--t-bg-el1);
 		padding: $half-spacing-unit;
 

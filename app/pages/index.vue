@@ -107,7 +107,7 @@ p.icon-link {
 	height: 10em;
 	border: 0.125rem solid;
 	margin: 0 0.25em;
-	// border-radius: $radius;
+	border-radius: $radius;
 	background-color: var(--t-pink);
 }
 </style>
