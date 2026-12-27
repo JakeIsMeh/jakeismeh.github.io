@@ -4,9 +4,9 @@ import type { NuxtError } from '#app';
 import { clearError } from '#app/composables/error';
 import { NuxtLoadingIndicator, NuxtLayout, NuxtErrorBoundary } from '#components';
 
-const props = defineProps({
-	error: Object as () => NuxtError,
-});
+const props = defineProps<{
+	error?: NuxtError,
+}>();
 
 const handleError = () => clearError({ redirect: '/' });
 </script>
@@ -15,8 +15,11 @@ const handleError = () => clearError({ redirect: '/' });
 	<NuxtLoadingIndicator color="var(--t-pink-bg)" />
 	<NuxtErrorBoundary>
 		<NuxtLayout>
-			<h1>{{ props.error?.statusCode }}</h1>
-			<!-- <p>{{ props.error?.statusMessage }}</p> -->
+			<template v-if="props.error?.status === 404">
+				<NotFound />
+			</template>
+			<h1 v-else>{{ props.error?.status }}</h1>
+			<p>{{ props.error?.statusText }}</p>
 			<code>{{ props.error?.message }}</code>
 		</NuxtLayout>
 	</NuxtErrorBoundary>
