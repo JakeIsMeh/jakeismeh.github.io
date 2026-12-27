@@ -20,7 +20,8 @@ export default defineNuxtConfig({
 
 	nitro: {
 		prerender: {
-			autoSubfolderIndex: false,
+			// autoSubfolderIndex: false,
+			autoSubfolderIndex: true,
 		},
 	},
 

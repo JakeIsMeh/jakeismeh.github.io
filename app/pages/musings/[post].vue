@@ -7,8 +7,9 @@ import { Title, DevOnly, StaticMd, Icon, NuxtLink } from '#components';
 
 const dev = import.meta.dev;
 const route = useRoute();
+const slug = computed(() => route.path.replace(/\/+$/, '') || '/')
 
-const { data: article, error } = await useFetch('/__content/meta' + route.path);
+const { data: article, error } = await useFetch('/__content/meta' + slug.value);
 
 if (error.value) {
 	throw error.value
