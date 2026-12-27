@@ -48,7 +48,7 @@ const meta = computed(() => {
 	return props.meta ? JSON.parse(props.meta) : undefined;
 });
 const lang_len = computed(() =>
-	props.language === 'text' ? 'txt'.length : props.language?.length || 0,
+	props.filename ? 0 : (props.language === 'text' ? 'txt'.length : props.language?.length || 0)
 );
 
 const code = computed(() => (props.__node ? textContent(props.__node) : ''));

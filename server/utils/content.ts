@@ -122,7 +122,7 @@ export const content = createContent({
 			}),
 			headingLinks({
 				tags: ['h2', 'h3', 'h4'],
-				behavior: 'prepend',
+				behavior: 'append',
 				content: [['icon', { name: 'ph:link-bold' }]],
 				props: { class: 'h-anc' },
 			}),

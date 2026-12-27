@@ -140,6 +140,7 @@ pre {
 	// margin: $half-spacing-unit 0;
 	border-radius: $radius;
 	border: 0.125rem solid;
+	overscroll-behavior-x: none;
 }
 
 img,
@@ -268,25 +269,28 @@ h3,
 h4,
 h5,
 h6 {
-	&:has(.h-anc) {
-		position: relative;
-	}
-
 	.h-anc {
 		display: inline-block;
 		vertical-align: middle;
-		position: absolute;
 		left: 0;
-		transform: translateX(-100%) translateY($eighth-spacing-unit);
-		align-self: center;
+		transform: translateX($fourth-spacing-unit) translateY(-$eighth-spacing-unit);
 		padding: 0 $eighth-spacing-unit;
 		text-decoration: none;
 		opacity: 0;
 		@include transition(opacity 0.16s ease);
+
+		@media (hover: none) {
+			opacity: .67;
+		}
 	}
 
-	&:hover .h-anc,
-	.h-anc:focus {
+	&:hover .h-anc {
+		opacity: .67;
+	}
+
+	& .h-anc:hover,
+	& .h-anc:focus,
+	& .h-anc:focus-visible {
 		opacity: 1;
 	}
 }
