@@ -18,6 +18,12 @@ export default defineNuxtConfig({
 		name: "jake's cosmic capsule",
 	},
 
+	nitro: {
+		prerender: {
+			autoSubfolderIndex: false,
+		},
+	},
+
 	app: {
 		head: {
 			htmlAttrs: {
