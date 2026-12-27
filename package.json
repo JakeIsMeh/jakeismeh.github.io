@@ -30,7 +30,7 @@
 		"@shikijs/langs": "^4.8.2",
 		"@shikijs/themes": "^4.8.2",
 		"@shikijs/transformers": "^4.8.2",
-		"@takumi-rs/core": "^2.23.2",
+		"@takumi-rs/core": "^2.24.1",
 		"@unhead/vue": "^3.5.5",
 		"@vueuse/core": "^15.1.0",
 		"comark-content": "^0.9.1",
@@ -45,7 +45,7 @@
 		"sass-embedded": "^2.3.0",
 		"slugify": "^1.6.9",
 		"ufo": "^1.6.4",
-		"vite": "^8.4.5",
+		"vite": "^8.4.6",
 		"vue": "^3.5.48",
 		"vue-router": "^5.7.7"
 	}
