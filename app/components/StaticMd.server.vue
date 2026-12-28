@@ -10,7 +10,7 @@ defineOptions({
 
 const props = defineProps<{
 	path: string;
-	class?: string;
+	// class?: string;
 }>();
 
 if (!props.path) {
@@ -25,7 +25,7 @@ if (error.value) {
 </script>
 
 <template>
-	<article :class="props.class">
+	<article :class="{ 'vstack gap-2': props.path.startsWith('/musings') }">
 		<MarkdownDocument
 			:value="doc!"
 			v-bind="$attrs"
