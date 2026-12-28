@@ -39,7 +39,7 @@ if (error.value) {
 		</div>
 		<br />
 		<template v-if="dev ? article.nodes.length > 0 : true">
-			<StaticMd :path="route.path" class="vstack gap-2" />
+			<StaticMd :path="slug" class="vstack gap-2" />
 		</template>
 		<template v-else>
 			<h1 class="devwarn">document is empty</h1>
