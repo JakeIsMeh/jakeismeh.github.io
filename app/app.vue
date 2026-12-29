@@ -18,11 +18,17 @@ import {
 			<NuxtErrorBoundary>
 				<NuxtPage />
 				<template #error="{ error, clearBoundaryError }">
-					<pre>{{ error }}</pre>
+					<template v-if="error.status === 404">
+						<NotFound />
+					</template>
+					<pre v-else>{{ error }}</pre>
 				</template>
 			</NuxtErrorBoundary>
 		</NuxtLayout>
 		<template #error="{ error, clearBoundaryError }">
+			<template v-if="error.status === 404">
+				<NotFound />
+			</template>
 			<pre>{{ error }}</pre>
 		</template>
 	</NuxtErrorBoundary>
